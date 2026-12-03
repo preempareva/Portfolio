@@ -31,7 +31,8 @@ export default function Contact() {
   return (
     <section id="contact" className="section contact" aria-labelledby="contact-title">
       <div className="container">
-        <GlassBreak label="Break the glass to reveal: Let’s build something">
+        <GlassBreak label="Break the glass to reveal: Let’s build something, with email, LinkedIn and resume links">
+          <div className="glass-inner">
           <SectionHeading
             id="contact-title"
             eyebrow={contact.eyebrow}
@@ -40,7 +41,6 @@ export default function Contact() {
             intro={contact.body}
             center
           />
-        </GlassBreak>
         <div className="contact-actions" data-reveal>
           <button type="button" className="btn btn-primary" onClick={copyEmail} data-magnetic>
             Copy email
@@ -57,6 +57,8 @@ export default function Contact() {
             </a>
           ) : null}
         </div>
+          </div>
+        </GlassBreak>
         <footer className="site-footer">
           {contact.footer.map((f) => (
             <p key={f} className="eyebrow">

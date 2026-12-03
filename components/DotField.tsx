@@ -48,7 +48,7 @@ export default function DotField() {
       for (let x = gap / 2; x < w; x += gap) {
         for (let y = gap / 2; y < h; y += gap) {
           if (Math.random() < 0.72) {
-            dots.push({ x, y, phase: Math.random() * Math.PI * 2, speed: 0.5 + Math.random() * 1.1, base: 0.18 + Math.random() * 0.4 });
+            dots.push({ x, y, phase: Math.random() * Math.PI * 2, speed: 0.5 + Math.random() * 1.1, base: 0.24 + Math.random() * 0.42 });
           }
         }
       }
@@ -66,7 +66,7 @@ export default function DotField() {
         let a = d.base * (0.55 + 0.45 * Math.sin(s * d.speed + d.phase));
         let x = d.x;
         let y = d.y;
-        let r = 1.25;
+        let r = 1.4;
         if (!reduce) {
           const wave = Math.max(0, Math.sin((d.x * 0.7 + d.y) / 170 - s * 1.1));
           a += wave * wave * wave * 0.55;

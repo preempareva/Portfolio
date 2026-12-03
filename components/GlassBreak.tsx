@@ -113,7 +113,10 @@ export default function GlassBreak({ children, label }: { children: ReactNode; l
       ref={zoneRef}
       className={`glass-zone${phase === "intact" || phase === "cracked" ? " is-covered" : ""}${revealed ? " is-revealed" : ""}`}
     >
-      {children}
+      {/* Content under intact glass can't be clicked or tabbed into; the pane's label names what it hides. */}
+      <div className="glass-content" inert={phase === "intact" || phase === "cracked"}>
+        {children}
+      </div>
       {phase === "intact" || phase === "cracked" ? (
         <button type="button" className={`glass-pane${phase === "cracked" ? " is-cracked" : ""}`} onClick={smash} aria-label={label}>
           <span className="glass-copy" aria-hidden="true">
