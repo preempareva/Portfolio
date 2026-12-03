@@ -6,6 +6,9 @@ import { prefersReducedMotion } from "@/lib/motion";
 type Dot = { x: number; y: number; phase: number; speed: number; base: number };
 
 const RADIUS = 150; // cursor influence, px
+const RIPPLE_MS = 1700; // how long a tap ripple lives
+const RIPPLE_SPEED = 0.55; // px per ms
+const RIPPLE_WIDTH = 46; // ring thickness, px
 
 export default function DotField() {
   const ref = useRef<HTMLCanvasElement>(null);
@@ -26,6 +29,7 @@ export default function DotField() {
     let onScreen = true;
     const target = { x: -9999, y: -9999, active: false };
     const pointer = { x: -9999, y: -9999, k: 0 };
+    const ripples: { x: number; y: number; t: number }[] = [];
 
     const readColor = () => {
       color = getComputedStyle(document.documentElement).getPropertyValue("--dot").trim() || "rgba(200,255,61,.6)";
@@ -80,6 +84,22 @@ export default function DotField() {
               y += (dy / dist) * push;
             }
           }
+          // Pond ripple: a ring that travels out from each tap, lighting and nudging dots on it.
+          for (const rp of ripples) {
+            const age = t - rp.t;
+            if (age < 0 || age > RIPPLE_MS) continue;
+            const dx = d.x - rp.x;
+            const dy = d.y - rp.y;
+            const dist = Math.hypot(dx, dy);
+            const band = Math.abs(dist - age * RIPPLE_SPEED);
+            if (band < RIPPLE_WIDTH && dist > 0.1) {
+              const k = (1 - band / RIPPLE_WIDTH) * (1 - age / RIPPLE_MS);
+              a += k;
+              r += k * 1.8;
+              x += (dx / dist) * k * 10;
+              y += (dy / dist) * k * 10;
+            }
+          }
         }
         ctx.globalAlpha = Math.min(1, a);
         ctx.beginPath();
@@ -116,6 +136,13 @@ export default function DotField() {
     const onLeave = () => {
       target.active = false;
     };
+    const host = canvas.parentElement;
+    const onDown = (e: PointerEvent) => {
+      if ((e.target as Element | null)?.closest("a, button")) return;
+      const r = canvas.getBoundingClientRect();
+      ripples.push({ x: e.clientX - r.left, y: e.clientY - r.top, t: performance.now() });
+      if (ripples.length > 4) ripples.shift();
+    };
 
     readColor();
     build();
@@ -142,6 +169,7 @@ export default function DotField() {
     if (!reduce) {
       window.addEventListener("pointermove", onMove, { passive: true });
       document.documentElement.addEventListener("pointerleave", onLeave);
+      host?.addEventListener("pointerdown", onDown);
     }
 
     return () => {
@@ -151,6 +179,7 @@ export default function DotField() {
       document.removeEventListener("visibilitychange", onVis);
       window.removeEventListener("pointermove", onMove);
       document.documentElement.removeEventListener("pointerleave", onLeave);
+      host?.removeEventListener("pointerdown", onDown);
       if (raf) cancelAnimationFrame(raf);
     };
   }, []);

@@ -23,6 +23,11 @@ The built-in query history only covered a short default window, too short to sho
 
 Move the reporting onto a persisted dataset so history builds up, then put a dashboard on top that starts with the daily trend.
 
+<Flow
+  steps={["Built-in query history (short window)", "Persisted dataset that keeps history", "Daily trend dashboard", "!Drill down to the queries behind any day"]}
+  caption="From a short system log to a trend you can drill into"
+/>
+
 ## Implementation
 
 A query-performance dashboard that shows warehouse usage and query behaviour over time and lets people drill from a daily trend down to the queries behind it.

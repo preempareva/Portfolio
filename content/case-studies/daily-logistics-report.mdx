@@ -24,6 +24,11 @@ I mapped the manual routine step by step: which filters were applied, how coordi
 
 Turn the routine into a pipeline: process the data once, apply the same exception rules every time, split by coordinator, and send.
 
+<Flow
+  steps={["Large Excel files + SAP extract", "Python dispatcher: filter + exception rules", "Map each brand to its coordinator", "One report + exception sheet per coordinator", "!Emailed automatically, every day"]}
+  caption="The daily report pipeline"
+/>
+
 ## Implementation
 
 A Python dispatcher that:

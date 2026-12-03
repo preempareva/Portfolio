@@ -53,6 +53,17 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         {children}
         <Toast />
         <Reveal />
+        {/* Vercel Web Analytics without the npm package: the script is served by Vercel itself,
+            so only load it on Vercel builds (it would 404 locally). Enable it in the Vercel
+            project's Analytics tab. */}
+        {process.env.VERCEL ? (
+          <>
+            <script
+              dangerouslySetInnerHTML={{ __html: "window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};" }}
+            />
+            <script defer src="/_vercel/insights/script.js" />
+          </>
+        ) : null}
       </body>
     </html>
   );

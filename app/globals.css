@@ -390,14 +390,51 @@ mark {
 }
 
 /* ───────── Header ───────── */
+/* Liquid glass: translucent, saturated blur with a specular top edge. Falls back to a
+   solid bar where backdrop-filter is missing or the user prefers reduced transparency. */
 .site-header {
   position: sticky;
   top: 0;
   z-index: 50;
-  background: color-mix(in srgb, var(--bg) 86%, transparent);
-  -webkit-backdrop-filter: blur(14px);
-  backdrop-filter: blur(14px);
-  border-bottom: 1px solid var(--line);
+  background: color-mix(in srgb, var(--bg) 62%, transparent);
+  -webkit-backdrop-filter: blur(18px) saturate(1.7);
+  backdrop-filter: blur(18px) saturate(1.7);
+  border-bottom: 1px solid color-mix(in srgb, var(--line) 70%, transparent);
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, #fff 9%, transparent),
+    0 10px 30px -18px color-mix(in srgb, var(--accent) 35%, transparent);
+}
+.site-header::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -1px 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--accent) 45%, transparent), transparent);
+  pointer-events: none;
+}
+.site-header .icon-btn,
+.site-header .btn-ghost {
+  background: color-mix(in srgb, var(--s1) 55%, transparent);
+  -webkit-backdrop-filter: blur(10px) saturate(1.5);
+  backdrop-filter: blur(10px) saturate(1.5);
+  box-shadow: inset 0 1px 0 color-mix(in srgb, #fff 10%, transparent);
+}
+.site-header .btn-primary {
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, #fff 45%, transparent),
+    0 6px 18px -8px color-mix(in srgb, var(--accent) 70%, transparent);
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .site-header {
+    background: var(--bg);
+  }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .site-header {
+    background: var(--bg);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
 }
 .progress {
   position: absolute;
@@ -1672,4 +1709,318 @@ mark {
 .prose strong {
   color: var(--text);
   font-weight: 600;
+}
+
+/* ───────── Case-study flow diagrams ───────── */
+.flow {
+  margin: 28px 0 8px;
+}
+.flow-steps {
+  display: grid;
+  gap: 10px;
+  list-style: none;
+  padding: 0;
+  counter-reset: none;
+}
+.prose .flow-steps {
+  list-style: none;
+  padding-left: 0;
+}
+.flow-step {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--s1);
+  color: var(--text);
+  font-size: 14.5px;
+  line-height: 1.35;
+}
+.prose li.flow-step {
+  color: var(--text);
+}
+.flow-step.is-result {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent-text);
+  font-weight: 600;
+}
+.flow-n {
+  flex: none;
+  font-family: var(--font-mono), monospace;
+  font-size: 10.5px;
+  letter-spacing: 0.1em;
+  color: var(--accent);
+}
+.flow-step.is-result .flow-n {
+  color: var(--accent-text);
+}
+/* Connector: down arrow on phones, right arrow on wide screens */
+.flow-step:not(:last-child)::after {
+  content: "↓";
+  position: absolute;
+  left: 50%;
+  bottom: -11px;
+  transform: translateX(-50%);
+  font-size: 12px;
+  line-height: 1;
+  color: var(--muted);
+  background: var(--bg);
+  padding: 0 4px;
+}
+.flow figcaption {
+  margin-top: 10px;
+}
+@media (min-width: 900px) {
+  .flow-steps {
+    grid-auto-flow: column;
+    grid-auto-columns: 1fr;
+    gap: 18px;
+  }
+  .flow-step {
+    flex-direction: column;
+    align-items: flex-start;
+    font-size: 13.5px;
+  }
+  .flow-step:not(:last-child)::after {
+    content: "→";
+    left: auto;
+    right: -15px;
+    top: 50%;
+    bottom: auto;
+    transform: translateY(-50%);
+    padding: 0;
+    background: none;
+  }
+}
+
+/* ───────── Domain playground ───────── */
+.playground {
+  margin-top: 56px;
+}
+.playground-head {
+  max-width: 560px;
+  margin-bottom: 20px;
+}
+.playground-grid {
+  display: grid;
+  gap: 16px;
+}
+@media (min-width: 960px) {
+  .playground-grid {
+    grid-template-columns: 1.35fr 1fr;
+    align-items: start;
+  }
+}
+.play-card {
+  padding: 22px;
+}
+.play-title {
+  font-family: var(--font-display), sans-serif;
+  font-weight: 600;
+  font-size: 19px;
+  margin: 8px 0 6px;
+}
+.play-hint {
+  font-size: 14px;
+  margin-bottom: 16px;
+}
+.play-controls,
+.ab-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+/* Flashlight chart */
+.torch-stage {
+  --tx: 22%;
+  --ty: 55%;
+  --tr: 92px;
+  position: relative;
+  aspect-ratio: 4 / 3;
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--s2);
+  border: 1px solid var(--line);
+  touch-action: pan-y;
+  cursor: crosshair;
+  user-select: none;
+}
+@media (min-width: 600px) {
+  .torch-stage {
+    aspect-ratio: 16 / 8;
+  }
+}
+.torch-chart,
+.torch-ghost {
+  position: absolute;
+  inset: 12% 3% 8% 3%;
+  width: 94%;
+  height: 80%;
+  overflow: visible;
+}
+.torch-grid {
+  stroke: var(--line);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+.torch-area {
+  fill: var(--accent-soft);
+}
+.torch-line {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2.5;
+  vector-effect: non-scaling-stroke;
+  stroke-linejoin: round;
+}
+.torch-dot {
+  fill: var(--red);
+}
+.torch-ghost path {
+  fill: none;
+  stroke: var(--muted);
+  stroke-opacity: 0.45;
+  stroke-width: 1.5;
+  stroke-dasharray: 3 4;
+  vector-effect: non-scaling-stroke;
+}
+.torch-marker {
+  position: absolute;
+  transform: translate(-50%, calc(-100% - 8px));
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  background: var(--bg);
+  border: 1.5px solid var(--red);
+  color: var(--text);
+  font-family: var(--font-mono), monospace;
+  font-size: 11px;
+  font-weight: 600;
+}
+.torch-marker.is-found {
+  background: var(--red);
+  color: var(--bg);
+}
+.torch-caption {
+  min-height: 52px;
+  margin-top: 12px;
+  font-size: 14px;
+}
+.torch-caption ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+.torch-caption li {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+}
+.torch-caption strong {
+  color: var(--text);
+}
+.torch-caption-n {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  margin-top: 1px;
+  border-radius: 999px;
+  background: var(--red);
+  color: var(--bg);
+  font-family: var(--font-mono), monospace;
+  font-size: 10.5px;
+  font-weight: 600;
+}
+.torch-dark {
+  position: absolute;
+  inset: 0;
+  background: color-mix(in srgb, var(--bg) 94%, transparent);
+  -webkit-mask-image: radial-gradient(circle var(--tr) at var(--tx) var(--ty), transparent 55%, #000 100%);
+  mask-image: radial-gradient(circle var(--tr) at var(--tx) var(--ty), transparent 55%, #000 100%);
+  pointer-events: none;
+  transition: opacity 0.35s ease;
+}
+.torch-stage.is-lit .torch-dark,
+.torch-stage.is-lit .torch-ghost {
+  opacity: 0;
+}
+@media (min-width: 960px) {
+  .torch-stage {
+    --tr: 110px;
+  }
+}
+
+/* A/B readout */
+.ab-panel {
+  margin-top: 18px;
+  display: grid;
+  gap: 12px;
+}
+.ab-row {
+  display: grid;
+  grid-template-columns: 64px 1fr 56px;
+  align-items: center;
+  gap: 10px;
+  font-size: 13.5px;
+}
+.ab-name {
+  color: var(--muted);
+}
+.ab-val {
+  text-align: right;
+  font-family: var(--font-mono), monospace;
+  font-variant-numeric: tabular-nums;
+}
+.ab-track {
+  height: 12px;
+  border-radius: 999px;
+  background: var(--s2);
+  overflow: hidden;
+}
+.ab-bar {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--muted);
+  transition: width 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.ab-bar.is-up {
+  background: var(--accent);
+}
+.ab-bar.is-down {
+  background: var(--red);
+}
+.ab-delta {
+  font-family: var(--font-mono), monospace;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+}
+.ab-delta.is-up {
+  color: var(--accent-text);
+}
+.ab-delta.is-down {
+  color: var(--red);
+}
+.ab-verdict {
+  border-left: 2px solid var(--accent);
+  padding-left: 12px;
+  font-weight: 500;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ab-bar,
+  .torch-dark {
+    transition: none;
+  }
 }

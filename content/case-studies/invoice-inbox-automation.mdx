@@ -24,6 +24,11 @@ My first design was a single central flow that handled every mailbox. It didn't 
 
 I redesigned it as independent per-company flows. Each one handles its own sender's format, and a problem in one doesn't stop the rest.
 
+<Flow
+  steps={["Invoice emails across 24 mailboxes", "One Power Automate flow per company", "Filed to SharePoint + structured Outlook folders", "!Finance team owns and runs it"]}
+  caption="After the redesign: independent per-company flows"
+/>
+
 ## Implementation
 
 - Power Automate flows, one per company.

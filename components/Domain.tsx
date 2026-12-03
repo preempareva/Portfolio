@@ -3,6 +3,7 @@
 import { useRef, useState } from "react";
 import { allTopics, domainIntro, groups, steps } from "@/content/domain";
 import { prefersReducedMotion } from "@/lib/motion";
+import Playground from "./Playground";
 import SectionHeading from "./SectionHeading";
 
 const byId = Object.fromEntries(allTopics.map((t) => [t.id, t]));
@@ -120,6 +121,8 @@ export default function Domain() {
             </div>
           </div>
         </div>
+
+        <Playground />
       </div>
     </section>
   );

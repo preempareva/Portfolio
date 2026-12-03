@@ -25,6 +25,11 @@ Segmenting the suspicious activity showed that crawler re-hits were inflating th
 
 Validate the join, then segment, then separate what only inflates a rate from what actually costs money.
 
+<Flow
+  steps={["Bot-check results + click records", "Join them, check match quality (~99.7%)", "Segment the flagged activity", "!Crawler re-hits inflate the rate; no revenue leak"]}
+  caption="Validate the join, then segment, then decide"
+/>
+
 ## Implementation
 
 - Linked the two sources and measured the match rate.

@@ -23,6 +23,11 @@ npm start          # serve the production build
    Without it, canonical URLs, Open Graph tags, the sitemap and robots.txt use Vercel's production domain
    (`VERCEL_PROJECT_PRODUCTION_URL`), never `localhost`.
 
+### Analytics
+
+Vercel Web Analytics loads through Vercel's own script (no npm package), only on Vercel builds.
+Turn it on once in the Vercel project: **Analytics → Enable**.
+
 ## Where things live
 
 - All copy: `content/*.ts` (site, journey, impact, work, domain, offDuty). Components hold no copy.
