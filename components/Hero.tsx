@@ -39,10 +39,10 @@ export default function Hero() {
           {hero.intro}
         </p>
         <div className="hero-ctas hero-fade" style={{ ["--i" as string]: 6 }}>
-          <a className="btn btn-primary" href={hero.primaryCta.href}>
+          <a className="btn btn-primary" href={hero.primaryCta.href} data-magnetic>
             {hero.primaryCta.label}
           </a>
-          <a className="btn btn-ghost" href={hero.secondaryCta.href}>
+          <a className="btn btn-ghost" href={hero.secondaryCta.href} data-magnetic>
             {hero.secondaryCta.label}
           </a>
         </div>

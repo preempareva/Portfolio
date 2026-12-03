@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import CaseToc from "@/components/CaseToc";
 import SiteHeader from "@/components/SiteHeader";
 import { work } from "@/content/work";
 import { isVisible } from "@/lib/flags";
@@ -53,6 +54,17 @@ export default async function CaseStudy({ params }: { params: Promise<Params> })
             <p className="section-intro">{item.problem}</p>
           </header>
 
+          <ul className="case-highlights" aria-label="Highlights">
+            {item.highlights.map((h) => (
+              <li key={h.label} className="card">
+                <span className="case-hl-value">{h.value}</span>
+                <span className="case-hl-label">{h.label}</span>
+              </li>
+            ))}
+          </ul>
+
+          <div className="case-layout">
+          <div className="case-main">
           <section className="card case-snapshot" aria-labelledby="snapshot">
             <h2 id="snapshot" className="label label-accent">
               SNAPSHOT
@@ -88,6 +100,9 @@ export default async function CaseStudy({ params }: { params: Promise<Params> })
           <article className="prose">
             <Body />
           </article>
+          </div>
+          <CaseToc key={slug} />
+          </div>
 
           <nav className="case-nav" aria-label="More case studies">
             {prev ? (

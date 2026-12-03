@@ -18,7 +18,8 @@ export default function Impact() {
                 <h3 className="chapter-title">{ch.heading}</h3>
                 <p className="muted">{ch.intro}</p>
               </div>
-              <ul className={`stat-grid${stats.length === 2 ? " is-pair" : ""}`}>
+              {/* Focusable so keyboard users can scroll the swipeable row on phones. */}
+              <ul className={`stat-grid${stats.length === 2 ? " is-pair" : ""}`} tabIndex={0} aria-label={ch.heading}>
                 {stats.map((s) => (
                   <li key={s.label} className="card stat" data-reveal>
                     <p className="stat-value">
@@ -33,6 +34,11 @@ export default function Impact() {
                   </li>
                 ))}
               </ul>
+              {stats.length > 1 ? (
+                <p className="eyebrow swipe-hint" aria-hidden="true">
+                  SWIPE FOR MORE →
+                </p>
+              ) : null}
             </div>
           );
         })}

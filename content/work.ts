@@ -15,6 +15,8 @@ export type WorkItem = {
   context: string;
   /** What state the work is in, so shipped work and ongoing practice read differently. */
   status: string;
+  /** Key facts shown as a strip at the top of the case study. Only approved, non-confidential facts. */
+  highlights: { value: string; label: string }[];
   approval: Approval;
 };
 
@@ -42,6 +44,11 @@ export const work: WorkItem[] = [
     tools: ["Python", "Flask", "AI", "SAP APIs"],
     context: "RP Tech India · AI Centre of Excellence · Feb — May 2026",
     status: "Shipped · live 30 Apr 2026 · handed over 12 May 2026",
+    highlights: [
+      { value: "13 Apr", label: "presented to the MD" },
+      { value: "30 Apr", label: "live on its own domain" },
+      { value: "12 May", label: "handed over with docs" },
+    ],
     approval: "approved",
   },
   {
@@ -57,6 +64,11 @@ export const work: WorkItem[] = [
     tools: ["Python", "pandas", "openpyxl", "SAP API", "SMTP"],
     context: "RP Tech India · Imports team",
     status: "Shipped · production-ready 16 Apr 2026",
+    highlights: [
+      { value: "3–4 hrs", label: "of manual work removed, daily" },
+      { value: "60+", label: "brands mapped to coordinators" },
+      { value: "Zero", label: "manual steps left" },
+    ],
     approval: "approved",
   },
   {
@@ -72,6 +84,11 @@ export const work: WorkItem[] = [
     tools: ["Power Automate", "SharePoint", "Outlook"],
     context: "RP Tech India · Finance operations",
     status: "Shipped · tested, migrated and handed over",
+    highlights: [
+      { value: "24", label: "mailboxes automated" },
+      { value: "20+", label: "companies' invoices" },
+      { value: "1 → many", label: "central flow rebuilt per company" },
+    ],
     approval: "approved",
   },
   {
@@ -86,6 +103,10 @@ export const work: WorkItem[] = [
     tools: ["SQL", "Redshift", "Tableau"],
     context: "Media.net · Data platform",
     status: "Shipped · dashboard built on a persisted dataset",
+    highlights: [
+      { value: "Kept", label: "query history that used to expire" },
+      { value: "Trend → query", label: "drill-down path for teams" },
+    ],
     approval: "approved",
   },
   {
@@ -100,6 +121,10 @@ export const work: WorkItem[] = [
     tools: ["SQL", "Redshift", "Data quality", "Traffic analysis"],
     context: "Media.net · Traffic quality",
     status: "Completed investigation",
+    highlights: [
+      { value: "~99.7%", label: "join match rate" },
+      { value: "No", label: "revenue leak found" },
+    ],
     approval: "approved",
   },
   {
@@ -115,6 +140,10 @@ export const work: WorkItem[] = [
     tools: ["SQL", "Tableau", "Product analytics"],
     context: "Media.net · Several investigations, grouped",
     status: "Ongoing practice · a pattern across many write-ups, not a single project",
+    highlights: [
+      { value: INVESTIGATION_COUNT, label: "investigations written up" },
+      { value: "5", label: "steps, every time" },
+    ],
     approval: "approved",
   },
 ];

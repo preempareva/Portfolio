@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, Instrument_Serif, JetBrains_Mono, Space_Grotesk } from "next/font/google";
+import Interactions from "@/components/Interactions";
 import Reveal from "@/components/Reveal";
 import Toast from "@/components/Toast";
 import { site, siteUrl } from "@/content/site";
@@ -53,6 +54,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         {children}
         <Toast />
         <Reveal />
+        <Interactions />
         {/* Vercel Web Analytics without the npm package: the script is served by Vercel itself,
             so only load it on Vercel builds (it would 404 locally). Enable it in the Vercel
             project's Analytics tab. */}

@@ -3,6 +3,7 @@
 import { site } from "@/content/site";
 import { isVisible } from "@/lib/flags";
 import { toast } from "@/lib/toast";
+import GlassBreak from "./GlassBreak";
 import SectionHeading from "./SectionHeading";
 
 export default function Contact() {
@@ -30,26 +31,28 @@ export default function Contact() {
   return (
     <section id="contact" className="section contact" aria-labelledby="contact-title">
       <div className="container">
-        <SectionHeading
-          id="contact-title"
-          eyebrow={contact.eyebrow}
-          before={contact.before}
-          accent={contact.accent}
-          intro={contact.body}
-          center
-        />
+        <GlassBreak label="Break the glass to reveal: Let’s build something">
+          <SectionHeading
+            id="contact-title"
+            eyebrow={contact.eyebrow}
+            before={contact.before}
+            accent={contact.accent}
+            intro={contact.body}
+            center
+          />
+        </GlassBreak>
         <div className="contact-actions" data-reveal>
-          <button type="button" className="btn btn-primary" onClick={copyEmail}>
+          <button type="button" className="btn btn-primary" onClick={copyEmail} data-magnetic>
             Copy email
           </button>
-          <a className="btn btn-ghost" href={`mailto:${contact.email}`}>
+          <a className="btn btn-ghost" href={`mailto:${contact.email}`} data-magnetic>
             Email me ↗
           </a>
-          <a className="btn btn-ghost" href={contact.linkedin} target="_blank" rel="noopener noreferrer">
+          <a className="btn btn-ghost" href={contact.linkedin} target="_blank" rel="noopener noreferrer" data-magnetic>
             LinkedIn ↗
           </a>
           {isVisible(contact.resume) ? (
-            <a className="btn btn-ghost" href={contact.resume.href} target="_blank" rel="noopener">
+            <a className="btn btn-ghost" href={contact.resume.href} target="_blank" rel="noopener" data-magnetic>
               Resume ↓
             </a>
           ) : null}
