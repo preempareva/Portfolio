@@ -23,7 +23,7 @@ export type WorkItem = {
 };
 
 export const workIntro = {
-  eyebrow: "04 / WORK",
+  eyebrow: "03 / WORK",
   before: "Problems I",
   accent: "solved.",
   intro:

@@ -1,12 +1,13 @@
 import About from "@/components/About";
+import Builds from "@/components/Builds";
 import Contact from "@/components/Contact";
-import Domain from "@/components/Domain";
 import Hero from "@/components/Hero";
 import Impact from "@/components/Impact";
 import Intro from "@/components/Intro";
 import Journey from "@/components/Journey";
 import OffDuty from "@/components/OffDuty";
 import Paths from "@/components/Paths";
+import Play from "@/components/Play";
 import SiteHeader from "@/components/SiteHeader";
 import Work from "@/components/Work";
 import { site, siteUrl } from "@/content/site";
@@ -21,10 +22,11 @@ const personJsonLd = {
   worksFor: { "@type": "Organization", name: site.company },
   alumniOf: { "@type": "CollegeOrUniversity", name: "Dwarkadas J. Sanghvi College of Engineering" },
   address: { "@type": "PostalAddress", addressLocality: site.location, addressCountry: "IN" },
-  knowsAbout: ["Product analytics", "SQL", "Tableau", "Power BI", "Python", "AdTech", "Lead generation", "Automation"],
+  knowsAbout: ["Product analytics", "A/B testing", "SQL", "Tableau", "Python", "AdTech", "Lead generation", "Automation"],
   sameAs: [site.contact.linkedin],
 };
 
+// Order: who I am, what I achieved, how, then the person.
 export default function Home() {
   return (
     <>
@@ -35,10 +37,11 @@ export default function Home() {
         <Hero />
         <Paths />
         <About />
-        <Journey />
         <Impact />
         <Work />
-        <Domain />
+        <Play />
+        <Journey />
+        <Builds />
         <OffDuty />
         <Contact />
       </main>

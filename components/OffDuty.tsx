@@ -180,12 +180,71 @@ function AdventureCard() {
   );
 }
 
+function MusicCard() {
+  const c = offDuty.music;
+  const [i, setI] = useState(0);
+  return (
+    <li className="card od-card od-music" data-reveal>
+      <button
+        type="button"
+        className="od-art"
+        onClick={() => setI((v) => (v + 1) % c.picks.length)}
+        aria-label={`Next pick. Current: ${c.picks[i]}`}
+      >
+        <span className="eq" aria-hidden="true">
+          {Array.from({ length: 14 }, (_, k) => (
+            <span key={k} style={{ ["--k" as string]: k, height: `${20 + ((k * 37) % 80)}%` }} />
+          ))}
+        </span>
+        <span key={i} className="od-prompt">
+          {c.picks[i]}
+        </span>
+      </button>
+      <CardText {...c} />
+    </li>
+  );
+}
+
+function GymCard() {
+  const c = offDuty.gym;
+  const [reps, setReps] = useState(0);
+  const [lift, setLift] = useState(0);
+  function rep() {
+    setLift((v) => v + 1);
+    setReps((v) => {
+      const n = v + 1;
+      if (n % 10 === 0) toast(c.toast);
+      return n;
+    });
+  }
+  return (
+    <li className="card od-card od-gym" data-reveal>
+      <button type="button" className="od-art" onClick={rep} aria-label={`Do a rep. Reps so far: ${reps}`}>
+        <svg viewBox="0 0 320 170" aria-hidden="true">
+          <line x1="40" y1="150" x2="280" y2="150" stroke="currentColor" strokeOpacity=".25" strokeWidth="3" />
+          <g key={lift} className="barbell">
+            <line x1="70" y1="80" x2="250" y2="80" stroke="currentColor" strokeWidth="6" strokeLinecap="round" />
+            <rect x="74" y="52" width="16" height="56" rx="4" className="fill-red" />
+            <rect x="94" y="62" width="12" height="36" rx="4" fill="currentColor" />
+            <rect x="230" y="52" width="16" height="56" rx="4" className="fill-red" />
+            <rect x="214" y="62" width="12" height="36" rx="4" fill="currentColor" />
+          </g>
+        </svg>
+        <span className="od-status">{reps ? `${reps} rep${reps === 1 ? "" : "s"}` : "Tap to lift"}</span>
+      </button>
+      <CardText {...c} />
+    </li>
+  );
+}
+
 export default function OffDuty() {
   return (
     <section id="off-duty" className="section off-duty" aria-labelledby="offduty-title">
       <div className="container">
         <SectionHeading id="offduty-title" tone="red" {...offDutyIntro} />
         <ul className="od-grid">
+          <MusicCard />
+          <GymCard />
           <BikeCard />
           <F1Card />
           <TravelCard />

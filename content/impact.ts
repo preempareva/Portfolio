@@ -21,7 +21,7 @@ export type Chapter = {
 };
 
 export const impactIntro = {
-  eyebrow: "03 / IMPACT",
+  eyebrow: "02 / IMPACT",
   before: "The",
   accent: "receipts.",
   intro:

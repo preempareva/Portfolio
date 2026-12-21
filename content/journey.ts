@@ -12,7 +12,7 @@ export type JourneyNode = {
 };
 
 export const journeyIntro = {
-  eyebrow: "02 / JOURNEY",
+  eyebrow: "05 / JOURNEY",
   before: "How I got",
   accent: "here.",
   intro: "Newest first. Each stop taught me something the last one couldn’t.",

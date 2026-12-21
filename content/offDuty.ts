@@ -1,11 +1,31 @@
 export const offDutyIntro = {
-  eyebrow: "06 / OFF-DUTY",
+  eyebrow: "07 / OFF-DUTY",
   before: "Beyond the",
   accent: "dashboards.",
   intro: "The part of the CV that isn’t on the CV. Poke the cards.",
 };
 
 export const offDuty = {
+  music: {
+    category: "ON REPEAT",
+    title: "38,026 minutes of music in 2026",
+    body: "And 30 concerts ticked off the list so far.",
+    hint: "Tap for this year’s top picks.",
+    picks: [
+      "Top artist: The Weeknd",
+      "Then: Travis Scott, Drake",
+      "Top song: DUMBO",
+      "Top album: OCTANE",
+      "Desi pick: KR$NA & Seedhe Maut",
+    ],
+  },
+  gym: {
+    category: "TRAINING",
+    title: "Lean by May 2027",
+    body: "Gym when I feel like it, runs in between, abs every week.",
+    hint: "Tap to do a rep.",
+    toast: "10 reps. Now log it.",
+  },
   bike: {
     category: "TWO WHEELS",
     title: "Royal Enfield Hunter 350",

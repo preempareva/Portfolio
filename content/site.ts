@@ -29,11 +29,11 @@ export const site = {
       "Product Analyst at Media.net in Mumbai. Computer engineer who builds dashboards, automations and AI tools, and turns data into decisions.",
   },
   nav: [
-    { id: "about", label: "About" },
-    { id: "journey", label: "Journey" },
     { id: "impact", label: "Impact" },
     { id: "work", label: "Work" },
-    { id: "domain", label: "Domain" },
+    { id: "play", label: "Play" },
+    { id: "journey", label: "Journey" },
+    { id: "builds", label: "Builds" },
     { id: "off-duty", label: "Off-duty" },
   ],
   hero: {
@@ -96,9 +96,9 @@ export const site = {
     {
       who: "JUST CURIOUS?",
       title: "The person, not the CV",
-      body: "Fest leadership, things I build for fun, F1, bikes and a lot of music.",
+      body: "Apps I build for fun, the gym, F1, bikes and a lot of music.",
       links: [
-        { label: "Journey →", href: "#journey" },
+        { label: "Builds →", href: "#builds" },
         { label: "Off-duty →", href: "#off-duty" },
       ],
     },
@@ -135,7 +135,7 @@ export const site = {
     askMeAbout: ["funnels", "building with AI", "A/B tests", "running a fest", "Ferrari"],
   },
   contact: {
-    eyebrow: "07 / CONTACT",
+    eyebrow: "08 / CONTACT",
     before: "Let’s build",
     accent: "something.",
     body: "Hiring, building, or just good AdTech chat? I reply fast.",
