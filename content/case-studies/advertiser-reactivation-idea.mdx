@@ -1,0 +1,40 @@
+## The problem
+
+Long forms lose people near the end. Someone with five of seven fields done is one step from converting, yet the usual follow-up (an email with a link back to the page) asks them to start again somewhere else, and each extra click loses more of them.
+
+*This is a personal product write-up, not a company plan.*
+
+## What I'd build
+
+An interactive email (the AMP kind, where parts of the email work like a small web page) that brings the form *to* the person:
+
+<Flow
+  steps={["Drop-off: form left part-done", "Email: “Still interested?” Yes / No", "Yes: remaining fields, inside the email", "!Optional: an AI-agent call to finish or answer questions"]}
+  caption="Bring the form to the person, not the person back to the form"
+/>
+
+- **One tap first.** "Still interested?" is the cheapest possible signal and filters out people who were never going to finish.
+- **Only the missing fields.** Never ask again for what they already gave.
+- **A call only on yes.** An AI agent follows up only when someone asked for it, which keeps it useful rather than spammy.
+
+## How I'd test it
+
+<Bars
+  title="CHEAPEST TESTS FIRST"
+  bars={[
+    { label: "1. Plain email, one-tap question", value: 1, display: "days" },
+    { label: "2. Same, with fields inside the email", value: 2, display: "weeks" },
+    { label: "3. Add the agent call", value: 4, display: "only if 2 works", tone: "accent" },
+  ]}
+  caption="Each step has to beat the last before the next gets built"
+/>
+
+- **Riskiest assumption:** that people who drop out still want the thing. Test 1 checks that alone.
+- **Success metric:** completed forms per drop-off, and lead quality afterwards, not email opens.
+- **Guardrails:** unsubscribe and complaint rates, and consent for any call.
+
+## What I learned, and what's next
+
+**Write down the riskiest assumption before the solution.** It turned a cool feature list into three small experiments.
+
+Next: size the opportunity (how many drop-offs are one or two fields away) before anyone builds anything.

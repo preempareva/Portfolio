@@ -1,11 +1,15 @@
 import type { Approval } from "@/lib/flags";
+import { INVESTIGATION_COUNT } from "./stats";
+
+export { INVESTIGATION_COUNT };
 
 export type Stat = {
   value: string;
   label: string;
   body: string;
   detail?: string;
-  source: "VERIFIED" | "DOCUMENTED";
+  /** Case study that backs the number up. */
+  href?: string;
   approval: Approval;
 };
 
@@ -21,60 +25,70 @@ export const impactIntro = {
   before: "The",
   accent: "receipts.",
   intro:
-    "Every figure here comes from my own project notes. Where the numbers belong to the business, I describe what changed instead of what it earned.",
+    "Newest first. Every figure comes from my own project notes and links to the story behind it. Where the numbers belong to the business, they’re rounded or shown as before and after.",
 };
-
-export const INVESTIGATION_COUNT = "18";
 
 export const chapters: Chapter[] = [
   {
-    eyebrow: "CHAPTER ONE · THE INTERNSHIP",
+    eyebrow: "NOW · PRODUCT ANALYST, MEDIA.NET",
+    heading: "Finding the real cause, then making sure it’s caught next time.",
+    intro:
+      "Funnels, experiments and tracking in lead generation: separating real breaks from false alarms, and building the monitors and alerts that catch the next one.",
+    stats: [
+      {
+        value: "~5% → ~0.4%",
+        label: "a false alarm, resolved",
+        body: "A tracking failure rate that looked like a break was mostly conversions that can never succeed. The real rate was about a tenth of it.",
+        href: "/work/postback-false-alarm",
+        approval: "approved",
+      },
+      {
+        value: "4 of 4",
+        label: "suspects ruled out with data",
+        body: "Survey questions fell 19%. Not the vertical, the mix, skipping or a new filter: offers had been switched off. Traced to who changed what, and when.",
+        href: "/work/survey-questions-drop",
+        approval: "approved",
+      },
+      {
+        value: "39 → 5",
+        label: "alerts in a replayed week",
+        body: "Rebuilt a broken alert rate and replayed it before shipping. Fewer alerts, and real spikes still fire.",
+        href: "/work/production-alerts",
+        approval: "approved",
+      },
+      {
+        value: INVESTIGATION_COUNT,
+        label: "investigations written up",
+        body: "Each with the cause, the impact, the status, the next step and the suspects that were ruled out.",
+        href: "/work/metric-investigations",
+        approval: "approved",
+      },
+    ],
+  },
+  {
+    eyebrow: "BEFORE · INTERN, RP TECH",
     heading: "Taking manual work off people’s plates.",
     intro:
-      "At RP Tech, the wins came from spotting daily routines that quietly ate hours, then rebuilding them as pipelines that run without anyone touching them.",
+      "Spotting daily routines that quietly ate hours, then rebuilding them as pipelines that run without anyone touching them.",
     stats: [
       {
         value: "3–4 hrs",
         label: "saved, every single day",
         body: "A daily logistics report that needed hours of filtering, mapping and emailing now builds and sends itself.",
-        detail: "Brand-wise, coordinator-specific reports with exception sheets, delivered automatically.",
-        source: "VERIFIED",
+        href: "/work/daily-logistics-report",
         approval: "approved",
       },
       {
         value: "24",
         label: "inboxes automated",
         body: "Invoice emails across 20+ companies, handled by independent flows after my first single-flow design didn’t hold up.",
-        source: "VERIFIED",
+        href: "/work/invoice-inbox-automation",
         approval: "approved",
       },
       {
         value: "4 → 1",
         label: "OEM scripts, one pipeline",
-        body: "Lenovo, HP, ASUS and Dell serial-number workflows now run as one Python file with SQL-ready output.",
-        source: "VERIFIED",
-        approval: "approved",
-      },
-    ],
-  },
-  {
-    eyebrow: "CHAPTER TWO · AS A PRODUCT ANALYST",
-    heading: "Making data worth trusting.",
-    intro:
-      "At Media.net the job shifted from building tools to questioning data: checking joins, explaining anomalies and writing it up so teams can act.",
-    stats: [
-      {
-        value: "99.7%",
-        label: "match rate on a traffic-quality join",
-        body: "While checking whether flagged bot traffic was costing money, I linked bot-check results to click records and found crawler re-hits inflating the “bad” share, with no revenue leak.",
-        source: "VERIFIED",
-        approval: "approved",
-      },
-      {
-        value: INVESTIGATION_COUNT,
-        label: "investigations written up",
-        body: "Funnel drops, reporting mismatches and experiment readouts, each documented with findings, status and next steps.",
-        source: "DOCUMENTED",
+        body: "Four vendors’ serial-number workflows now run as one Python file with SQL-ready output.",
         approval: "approved",
       },
     ],

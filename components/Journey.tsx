@@ -86,6 +86,21 @@ export default function Journey() {
                   <dt className="label-accent">CONTRIBUTED</dt>
                   <dd>{node.contributed}</dd>
                 </dl>
+                {node.links?.length ? (
+                  <ul className="timeline-links">
+                    {node.links.map((l) => (
+                      <li key={l.label}>
+                        {l.href ? (
+                          <a className="text-link" href={l.href} target="_blank" rel="noopener noreferrer">
+                            {l.label} ↗
+                          </a>
+                        ) : (
+                          <span className="chip">{l.label}</span>
+                        )}
+                      </li>
+                    ))}
+                  </ul>
+                ) : null}
               </article>
             </li>
           ))}

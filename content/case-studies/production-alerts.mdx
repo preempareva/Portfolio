@@ -1,0 +1,38 @@
+## The problem
+
+An alert people ignore is worse than no alert. A few of ours were teaching people to ignore them:
+
+- A daily rate alert ran in the morning, **before the day's data had settled**, so it fired "rate went up" on numbers that later came back down.
+- An hourly auto-skip rate could go **above 100%**, because most skips never logged the impression it was divided by.
+- And a team needed a new alert per advertiser, without flooding the channel.
+
+## What I did
+
+<Flow
+  steps={["Find why it's noisy: timing, formula or baseline", "Fix the definition", "Replay it over past weeks", "Count the alerts it would have sent", "!Ship only if the replay looks right"]}
+  caption="Every rule change gets replayed before it ships"
+/>
+
+- **Timing:** moved the daily alert to the evening, after the late data arrives.
+- **Formula:** rebuilt the auto-skip rate on attempts (visits that saw *or* skipped the offer), and made it fire only when the rate is high, well above the offer's own normal, and stays there for two hours.
+- **New alert:** a 6-hourly check per advertiser against the median of the same weekday and block over the last four weeks. It posts only *new* falls: an advertiser that stays down shows once in a footer, not every 6 hours. If the data hasn't loaded yet, it says so instead of alerting.
+
+## The result
+
+<Bars
+  title="ONE WEEK, REPLAYED"
+  bars={[
+    { label: "Old rule", value: 39, display: "39 alerts" },
+    { label: "New rule", value: 5, display: "5 alerts", tone: "accent" },
+  ]}
+  caption="Real spikes still fire: one was confirmed against a direct recompute, hour by hour"
+/>
+
+- Fewer, truer alerts, with real incidents still caught.
+- Every alert has a dry-run and a replay switch, so the next person can test a change without posting to the channel.
+
+## What I learned, and what's next
+
+**A good alert is mostly about what it doesn't send.** Same-weekday baselines, a "still down" footer and a data-freshness check removed more noise than any threshold tweak.
+
+Next: catch slow creep. A rate that climbs a bit each day never fires against a moving 3-day average; a longer baseline with a ratio check would.

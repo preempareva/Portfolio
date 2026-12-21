@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { chapters, impactIntro } from "@/content/impact";
 import { isVisible } from "@/lib/flags";
 import Counter from "./Counter";
@@ -19,7 +20,7 @@ export default function Impact() {
                 <p className="muted">{ch.intro}</p>
               </div>
               {/* Focusable so keyboard users can scroll the swipeable row on phones. */}
-              <ul className={`stat-grid${stats.length === 2 ? " is-pair" : ""}`} tabIndex={0} aria-label={ch.heading}>
+              <ul className={`stat-grid${stats.length % 2 === 0 ? " is-pair" : ""}`} tabIndex={0} aria-label={ch.heading}>
                 {stats.map((s) => (
                   <li key={s.label} className="card stat" data-reveal>
                     <p className="stat-value">
@@ -28,9 +29,11 @@ export default function Impact() {
                     <p className="stat-label">{s.label}</p>
                     <p className="muted">{s.body}</p>
                     {s.detail ? <p className="stat-detail">{s.detail}</p> : null}
-                    <p className="source-chip">
-                      <span aria-hidden="true">✓</span> {s.source}
-                    </p>
+                    {s.href ? (
+                      <Link className="text-link stat-link" href={s.href}>
+                        The story →<span className="sr-only">: {s.label}</span>
+                      </Link>
+                    ) : null}
                   </li>
                 ))}
               </ul>

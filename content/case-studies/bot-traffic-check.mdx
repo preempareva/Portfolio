@@ -1,53 +1,23 @@
-## The situation
-
-Traffic quality checks flag sessions that look like bots. For one campaign, the raw "bad traffic" rate looked alarming.
-
 ## The problem
 
-Nobody knew whether that flagged traffic was actually costing money, or only looked bad on paper.
+Traffic-quality checks flag sessions that look like bots. For one campaign, the raw "bad traffic" rate looked alarming, and nobody knew whether that traffic was costing money or only looked bad on paper. If it was a leak, it needed fixing fast; if not, a scary number could push the team toward the wrong action.
 
-## Why it mattered
+## What I did
 
-If it was a revenue leak, it needed fixing quickly. If it wasn't, a scary number could push the team toward the wrong action.
-
-## Constraints
-
-- Bot-check results and click records live in different places and had to be linked reliably.
-- Campaign, partner and revenue details stay confidential, so this write-up is deliberately generic.
-
-## Investigation and discovery
-
-I joined bot-check results to click records and checked the match quality first: about 99.7% of records matched, high enough to trust the analysis built on top.
-
-Segmenting the suspicious activity showed that crawler re-hits were inflating the "bad" share.
-
-## Approach
-
-Validate the join, then segment, then separate what only inflates a rate from what actually costs money.
+Bot-check results and click records live in different places, so I joined them and checked the match quality first, then segmented what was flagged.
 
 <Flow
   steps={["Bot-check results + click records", "Join them, check match quality (~99.7%)", "Segment the flagged activity", "!Crawler re-hits inflate the rate; no revenue leak"]}
   caption="Validate the join, then segment, then decide"
 />
 
-## Implementation
+## The result
 
-- Linked the two sources and measured the match rate.
-- Segmented the flagged activity.
-- Traced the inflated share to crawler re-hits.
+- **No revenue leak.** Crawler re-hits were inflating the "bad" share.
+- The join behind that answer matched about 99.7% of records, high enough to trust.
 
-## Tools and systems
+## What I learned, and what's next
 
-SQL, Redshift, data quality checks, traffic analysis.
+**A high "bad" rate is a question, not an answer.** Check what the rate is counting before deciding what it means.
 
-## Outcome
-
-About a 99.7% match rate. Crawler re-hits were inflating the bad share, and there was no revenue leak.
-
-## What I learned
-
-A high "bad" rate is a question, not an answer. Check what the rate is counting before deciding what it means.
-
-## What I would improve next
-
-Report crawler re-hits as their own category so the headline rate doesn't mislead next time.
+Next: report crawler re-hits as their own category, so the headline rate doesn't mislead next time.

@@ -1,0 +1,37 @@
+## The problem
+
+On one site, the share of landings that went on to give an email fell from **about 59% to about 47%** in a day. That's the kind of drop that gets a page or a form declared "broken" and a developer pulled in.
+
+## What I did
+
+Two checks, before anyone calls anything broken.
+
+<Flow
+  steps={["Domino check: does it only follow an earlier step's drop?", "Mix check: each campaign's usual rate × today's volume", "Explains 60%+ of the gap?", "!Yes: it's the traffic, not the product"]}
+  caption="Broken only if both checks fail"
+/>
+
+- **Domino check:** if landings themselves fell or changed, a drop in the next step may just be following it.
+- **Mix check:** take each campaign's *usual* rate and apply it to *today's* volumes. If that predicted rate lands close to the real one, the mix explains the drop.
+
+## The result
+
+<Bars
+  title="WHAT CHANGED THAT DAY"
+  bars={[
+    { label: "One campaign's volume vs usual", value: 2.8, display: "~2.8×", tone: "accent" },
+    { label: "Its sign-up rate", value: 29, display: "~29%" },
+    { label: "Site's usual rate", value: 59, display: "~59%" },
+  ]}
+  caption="Rounded. The best-converting campaigns had also paused that day"
+/>
+
+- Nothing was broken. One campaign sent nearly three times its usual traffic at a much lower rate, and the best-converting campaigns had stopped.
+- A day earlier a similar pattern turned out to be junk traffic: a handful of campaigns at 12–17× their usual landings with almost no sign-ups. Taken out, the rate was back to normal.
+- Both checks are now built into the [monitoring page](/work/leadgen-mission-control), so the next drop gets triaged in minutes.
+
+## What I learned, and what's next
+
+**"Expected mix" is not an answer until each mover is named and its own rate is checked.** Saying "it's mix" without the numbers is just a nicer way of saying "I don't know".
+
+Next: alert on mix shifts directly (a campaign jumping to many times its usual volume), so the cause shows up before the drop does.

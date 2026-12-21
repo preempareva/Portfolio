@@ -1,23 +1,12 @@
-import { INVESTIGATION_COUNT } from "@/content/impact";
-
-## The situation
-
-This is a grouped case study. It covers the pattern behind the investigations I've written up at Media.net, not one single project.
+import { INVESTIGATION_COUNT } from "@/content/stats";
 
 ## The problem
 
-A funnel metric drops, two reports disagree, or an experiment result looks off. The movement alone never explains what happened.
+A funnel metric drops, two reports disagree, or an experiment result looks off. The movement alone never explains what happened, and not every source is documented, so nothing can be taken on trust: not table names, not old notes.
 
-## Why it mattered
+This page is the method behind the investigations I've written up at Media.net. For specific ones, see the [postback false alarm](/work/postback-false-alarm), the [funnel drop that was mix](/work/funnel-drop-mix) and the [missing survey questions](/work/survey-questions-drop).
 
-Teams need a cause they can act on and defend, not a guess.
-
-## Constraints
-
-- Not every source is documented, so nothing can be taken on trust, including table names and old notes.
-- Business numbers stay confidential, so this page describes the method rather than the results.
-
-## Investigation and discovery
+## What I did
 
 The same checks come up every time:
 
@@ -26,35 +15,17 @@ The same checks come up every time:
 - **Can the join duplicate or drop rows?**
 - **Do the definitions match** between the two things being compared?
 
-## Approach
-
-1. Check the data is real.
-2. Segment it.
-3. Make several guesses and test each against the data.
-4. Compare the relevant periods or cohorts.
-5. Write it up.
-
 <Flow
   steps={["A metric moves", "Check the data: fresh? grain? joins?", "Segment it and test several guesses", "Compare the right periods or cohorts", "!Write-up: cause, impact, status, next step"]}
   caption="The same five steps, every investigation"
 />
 
-## Implementation
+## The result
 
-Each write-up records the finding, the likely cause, the impact, the current status and the next step, so anyone can pick it up later.
+{INVESTIGATION_COUNT} written investigations so far, each ending with the cause, the impact, the status and the next step, so anyone can pick it up later. Suspects that were ruled out are written down too, with the numbers that ruled them out.
 
-## Tools and systems
+## What I learned, and what's next
 
-SQL, Tableau, product analytics.
+**Checking the data first saves the most time later.** And the deepest cause is usually one step further back than the first plausible one: a site or a flow tells you *where*, not *why*.
 
-## Outcome
-
-{INVESTIGATION_COUNT} written investigations so far, each ending with the likely cause, impact, status and next step, giving teams a clearer basis for action.
-
-## What I learned
-
-How to turn a vague "something looks off" into a root cause, and that checking the data first saves the most time later.
-
-## What I would improve next
-
-Turn the most common checks into reusable queries, so every investigation starts from the same baseline.
+Next: turn the most common checks into reusable queries, so every investigation starts from the same baseline.

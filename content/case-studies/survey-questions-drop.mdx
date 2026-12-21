@@ -1,0 +1,42 @@
+## The problem
+
+Visitors answer a short survey, and each answer can match them to an advertiser's offer. Questions shown per survey visit fell from **4.48 to 3.63 (−19%)** in about a week. There were four plausible suspects, each with someone ready to blame it.
+
+## What I did
+
+Ruled each suspect in or out with data, then followed the survey build step by step.
+
+<Bars
+  title="SUSPECTS, CHECKED"
+  bars={[
+    { label: "One big vertical's questions", value: 1, display: "steady" },
+    { label: "Traffic mix", value: 1, display: "drop in every site" },
+    { label: "Users skipping", value: 1, display: "flat" },
+    { label: "New time-of-day filter", value: 1, display: "same drop in and out" },
+    { label: "Offers removed from survey", value: 1, display: "the cause", tone: "accent" },
+  ]}
+  caption="Four ruled out, one left"
+/>
+
+The survey is built per visit: offers available, offers selected, filtered, grouped into questions. Comparing a day before and after showed where the drop entered:
+
+<Flow
+  steps={["Offers available: −7%", "Offers selected: −13%", "Question groups: −9%", "!Questions per visit: −14%"]}
+  caption="Same weekday, one week apart"
+/>
+
+Then I matched the offers that vanished from selection to the console's change history: some were switched off, some edited, two paused automatically.
+
+## The result
+
+- **Root cause:** offers had been switched off or edited, so fewer were selected and fewer question groups were built.
+- About three quarters of the drop came from surveyed visits getting fewer questions; the rest from more visits getting none.
+- I listed each offer, who changed it and when, so the account teams could say whether the switch-offs were intended.
+- One offer left the survey with no edit at all. I flagged that as open rather than guessing.
+- Along the way I found an unrelated bug (one estimate field about 1,000× too large) and reported it separately, after showing it did *not* explain this drop.
+
+## What I learned, and what's next
+
+**Follow the pipeline, not the dashboard.** The answer was in the step-by-step build of the survey, not in any of the four stories people already had.
+
+Next: a weekly check on offers' share of survey selection, so a big change in the offer set gets noticed the week it happens.

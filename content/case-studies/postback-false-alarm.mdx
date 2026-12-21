@@ -1,0 +1,37 @@
+## The problem
+
+When someone converts on an advertiser's offer, our system sends a confirmation (a "postback") to the tracker that bought the traffic, so the right partner gets credit. The hourly monitor showed the failure rate for those postbacks climbing every day over a holiday week, past 5%.
+
+It looked like a tracking break: partners not getting credit, every hour.
+
+## What I did
+
+I split the failures until one group explained almost all of them.
+
+<Flow
+  steps={["Which postback type fails? Almost all one type", "What do the failures share? None carry a tracking id", "Which offers? A small group fails ~100% of the time", "!Those offers never go through that tracker, so they can't succeed"]}
+  caption="Split until one group explains it"
+/>
+
+**The honest part:** my first write-up called that group of offers the *cause*. My lead pointed out they are never served through that tracker, so their postback can never succeed and was never meant to. That turned most of my "causes" into expected behaviour. I re-ran everything with those conversions removed and sent a corrected message.
+
+## The result
+
+<Bars
+  title="POSTBACK FAILURE RATE, ONE FULL DAY"
+  bars={[
+    { label: "As shown on the monitor", value: 5.1, display: "~5.1%" },
+    { label: "Expected failures removed", value: 0.4, display: "~0.4%", tone: "accent" },
+  ]}
+  caption="Rounded. The rise was the share of those offers growing over the holiday, not a break"
+/>
+
+- The real failure rate was **about 0.4%**, not 5%.
+- Revenue was booked through a separate confirmation either way; only partner attribution was affected, and far less than it first looked.
+- The "rise" was mix: those offers' share of conversions grew while normal conversions dipped over the holiday.
+
+## What I learned, and what's next
+
+**Check what a rate is counting before deciding what it means.** And when someone who knows the system better corrects you, re-run the analysis instead of patching the conclusion.
+
+Next: I proposed redefining the monitor's metric to count only conversions that *can* succeed, or showing both side by side, so the next holiday doesn't raise the same alarm.

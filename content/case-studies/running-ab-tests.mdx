@@ -1,0 +1,39 @@
+## The problem
+
+A/B tests decide which flows, pages and offers real visitors see, so a wrong call costs money every day it stays live. Three things made calls easy to get wrong:
+
+- **"Active" didn't mean live.** Dozens of tests were still switched on with end dates years in the past. They get no traffic, but they show up in every list.
+- **Small arms look decisive.** A few hundred sessions can show a big lift that is just noise.
+- **The headline metric can lie.** A lift at one funnel step can come with a loss further down.
+
+## What I did
+
+Since taking over A/B testing I set tests up in the console with my lead, monitor them, and read them out. I use the same rules every time:
+
+<Flow
+  steps={["Is it live? On, inside its dates, 2+ arms running", "Is the split clean? Arms get the traffic they should", "Enough data? 3,000+ sessions per arm", "Strong enough? |z| ≥ 3", "!Call it on profit per session, not just conversion"]}
+  caption="The checklist before any readout"
+/>
+
+I also built a monitor for experiments: it lists live tests by type, and for tests without a ready-made results view it runs a per-arm query and shows profit per session against control, with the z-score.
+
+## The result
+
+<Bars
+  title="WHAT A READOUT NEEDS"
+  bars={[
+    { label: "Sessions per arm", value: 3000, display: "3,000+", tone: "accent" },
+    { label: "Old minimum that hid tests", value: 300, display: "300" },
+    { label: "Minimum to list an arm", value: 10, display: "10" },
+  ]}
+  caption="Separate thresholds for seeing a test and calling it"
+/>
+
+- Tests are read the same way each time, with the evidence attached.
+- One fix came from noticing tests missing from the deep dive: the results query dropped arms under 300 sessions. Lowering the *listing* threshold while keeping the *calling* threshold high showed every test without calling small ones early.
+
+## What I learned, and what's next
+
+**Separate "can I see it" from "can I call it".** Hiding small tests and calling small tests are both mistakes; different thresholds fix both.
+
+Next: a pre-registration note for each test (metric, minimum size, end date) written before it goes live, so the readout can't drift toward whatever looks good.

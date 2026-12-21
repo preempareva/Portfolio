@@ -1,0 +1,41 @@
+## The problem
+
+A lead-generation business moves fast: traffic partners start and stop, offers get paused, experiments go live, and someone edits a setting in the console at 2 a.m. Each of those shows up somewhere different: a dashboard, a Slack alert, a history table nobody reads.
+
+So the daily question, **"what's off today, and do I need to do anything?"**, took five tools and a few messages to answer.
+
+## What I did
+
+I built one page that answers that question first and shows its working underneath.
+
+<Flow
+  steps={["Today: ranked issues, cause first", "Alerts: each one re-checked live", "Changes: every console edit, who and when", "Experiments: live tests and how each arm is doing", "!Weekend watch: this weekend vs the last four"]}
+  caption="Five views, one question"
+/>
+
+- **Today** ranks what moved (revenue by source, offers, hourly drops, data freshness). Opening an item shows the result first: the likely cause, how sure I am, and what to do. The numbered checks that got there sit below.
+- **Alerts** groups Slack alerts by experiment, then by alert, and re-runs each alert's own query for that hour against the 7 days before. If the page can't check an alert, it says so instead of guessing.
+- **Changes** reads the console's history tables. A history row is the state *before* the edit, which is easy to get backwards; the page compares it with the next row to show what actually changed.
+- **Experiments** only counts a test as live when it is on, inside its dates and has at least two arms running. Dozens of old tests still say "active".
+- **Weekend watch** compares each weekend day with the same day on the last four weekends, and only flags a partner when the drop is both large and costly.
+
+## The result
+
+<Bars
+  title="WHAT IT REPLACED"
+  bars={[
+    { label: "Tools to open", value: 5, display: "5 → 1", tone: "accent" },
+    { label: "Versions shipped", value: 214, display: "214" },
+  ]}
+  caption="Shipped in small versions, each fixing something a real morning exposed"
+/>
+
+- One page, shared with the team, that reads live data with each viewer's own access.
+- New checks get added when a real incident shows a gap: for example, the "is it the traffic mix?" check came straight out of the [funnel-drop case](/work/funnel-drop-mix).
+- It also had to be honest about load: queries run one at a time on a shared warehouse user, so the page queues its own calls instead of timing out.
+
+## What I learned, and what's next
+
+**The answer goes first.** Nobody wants a dashboard; they want to know if they have to act. Putting the conclusion on top and the evidence underneath made the page usable by people who don't write SQL.
+
+Next: track how often each flagged item turns out to be real, and tune thresholds from that instead of from my gut.

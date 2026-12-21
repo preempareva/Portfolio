@@ -1,0 +1,37 @@
+## The problem
+
+Every report counted visits. But the business pays for a visit and earns from a *person*, and a person can come back many times, through different partners, on different devices. Two questions had no answer:
+
+- How does someone behave across visits, from first landing to first conversion and after?
+- What kind of traffic does each partner actually send?
+
+## What I did
+
+**Person-level view.** A visitor id persists once someone gives an email, so I linked visits to it and studied conversions by visit number, by time since the last visit, and by which partner each return came through. I checked the id first: how often it's filled, whether two tables agree on it, and where it isn't a person at all (one internal "user id" turned out to be one per sign-up, not one per human).
+
+**Cohort tool.** For any traffic group (partner, campaign, site), a page shows who those visitors are from device and app signals, how they differ from everyone else, and at which funnel step they drop out.
+
+<Flow
+  steps={["Pick a group: partner, campaign, site", "Device + app signature vs everyone else", "Where they drop out, step by step", "!What's different about this traffic"]}
+  caption="The cohort tool, in one line"
+/>
+
+## The result
+
+<Bars
+  title="WHAT A PERSON-LEVEL VIEW SHOWED"
+  bars={[
+    { label: "Come back within 2 months", value: 45, display: "~1 in 2", tone: "accent" },
+    { label: "Visit only once", value: 55, display: "~1 in 2" },
+  ]}
+  caption="Rounded. Most people who come back after a day arrive through a different partner"
+/>
+
+- Nearly half of people come back, and **most come back through a different partner**. Per-visit reporting splits one person's value across partners who each see only part of it.
+- The findings now feed a running list of product ideas, each with its own check before anyone builds it.
+
+## What I learned, and what's next
+
+**Know what an id really identifies before you count by it.** Half the work was proving which column meant "a person".
+
+Next: test the strongest idea from the list, ranking offers using a person's history instead of treating every visit as their first.
