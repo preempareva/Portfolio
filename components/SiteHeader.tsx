@@ -78,6 +78,11 @@ export default function SiteHeader({ home = true }: { home?: boolean }) {
         </nav>
         <div className="actions">
           <ThemeToggle />
+          <a className="btn btn-ghost btn-sm header-resume" href={site.contact.resume.href} target="_blank" rel="noopener">
+            <span className="hr-long">Resume</span>
+            <span className="hr-short" aria-hidden="true">CV</span>
+            <span className="sr-only"> (PDF)</span>
+          </a>
           <a className="btn btn-primary btn-sm" href={`${prefix}#contact`}>
             Say hi
           </a>

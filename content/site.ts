@@ -139,6 +139,7 @@ export const site = {
     before: "Let’s build",
     accent: "something.",
     body: "Hiring, building, or just good AdTech chat? I reply fast.",
+    bonus: "Email gets the fastest reply, usually the same day.",
     email: "prempareva12@gmail.com",
     // Taken from the link embedded in the resume PDF.
     linkedin: "https://www.linkedin.com/in/preem-pareva-20240217b/",
