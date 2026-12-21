@@ -24,9 +24,9 @@ export const site = {
   location: "Mumbai",
   positioning: "Business × Technology × Analytics",
   seo: {
-    title: "Preem Pareva — Business × Technology × Analytics",
+    title: "Preem Pareva — Product Analyst in AdTech",
     description:
-      "Product Analyst at Media.net in Mumbai. Computer engineer who builds dashboards, automations and AI tools, and turns data into decisions.",
+      "Product Analyst at Media.net in Mumbai. I find out why a metric moved, prove the fix with an experiment, and build the monitor so it doesn’t happen again.",
   },
   nav: [
     { id: "impact", label: "Impact" },

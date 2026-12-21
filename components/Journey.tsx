@@ -86,6 +86,12 @@ export default function Journey() {
                   <dt className="label-accent">CONTRIBUTED</dt>
                   <dd>{node.contributed}</dd>
                 </dl>
+                {node.quote ? (
+                  <figure className="timeline-quote">
+                    <blockquote>“{node.quote.text}”</blockquote>
+                    <figcaption className="eyebrow">{node.quote.by}</figcaption>
+                  </figure>
+                ) : null}
                 {node.links?.length ? (
                   <ul className="timeline-links">
                     {node.links.map((l) => (

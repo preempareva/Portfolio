@@ -1,6 +1,6 @@
 # Preem Pareva — Portfolio v3
 
-Next.js 15 (App Router) + TypeScript + Tailwind v4 + MDX. Single-page portfolio with six case-study pages.
+Next.js 15 (App Router) + TypeScript + Tailwind v4 + MDX. Single-page portfolio with fourteen case-study pages.
 
 ## Run locally
 
@@ -30,7 +30,9 @@ Turn it on once in the Vercel project: **Analytics → Enable**.
 
 ## Where things live
 
-- All copy: `content/*.ts` (site, journey, impact, work, domain, offDuty). Components hold no copy.
+- All copy: `content/*.ts` (site, journey, impact, work, domain = Play steps, builds, offDuty, incident). Components hold no copy.
+- Shared counts and dates (investigations, A/B ownership, monitor versions): `content/stats.ts` only.
+- Case studies: `content/case-studies/<slug>.mdx`, four sections (problem, what I did, result, learned + next) with `<Flow>` and `<Bars>` visuals.
 - Case studies: `content/case-studies/<slug>.mdx`, served at `/work/<slug>`.
 - Photo and resume: `public/`.
 - Styles and design tokens (both themes): `app/globals.css`.

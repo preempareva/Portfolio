@@ -537,6 +537,15 @@ mark {
 .nav::-webkit-scrollbar {
   display: none;
 }
+/* Narrow phones: tighter links so all six fit without scrolling */
+@media (max-width: 959px) {
+  .site-header .nav {
+    gap: 14px;
+  }
+  .site-header .nav a {
+    font-size: 13.5px;
+  }
+}
 .nav a {
   position: relative;
   flex: none;
@@ -976,6 +985,27 @@ mark {
     transform: translateX(-50%);
   }
 }
+/* Phones: a scrolling strip is hard to read, so show the skills as a still, wrapped list */
+@media (max-width: 719px) {
+  .ticker-track {
+    animation: none;
+    width: auto;
+  }
+  .ticker-row[aria-hidden] {
+    display: none;
+  }
+  .ticker-row {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 2px 0;
+    padding: 10px 12px;
+  }
+  .ticker-row li {
+    padding: 6px 12px;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   .ticker {
     overflow-x: auto;
@@ -1319,6 +1349,18 @@ mark {
   }
 }
 
+.timeline-quote {
+  margin: 16px 0 0;
+  padding-left: 14px;
+  border-left: 2px solid var(--accent);
+}
+.timeline-quote blockquote {
+  margin: 0 0 6px;
+  font-family: var(--font-serif), Georgia, serif;
+  font-style: italic;
+  font-size: 19px;
+  line-height: 1.35;
+}
 .timeline-links {
   list-style: none;
   margin: 14px 0 0;

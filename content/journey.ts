@@ -8,6 +8,8 @@ export type JourneyNode = {
   contributed: string;
   /** Extra links under the card. An item without href shows as a plain tag until the link exists. */
   links?: { label: string; href?: string }[];
+  /** A short recommendation shown on the card, with who said it. */
+  quote?: { text: string; by: string };
   current?: boolean;
 };
 
@@ -40,6 +42,11 @@ export const journey: JourneyNode[] = [
     learned: "How a large B2B distributor really runs, and why requirements gathering matters more than code.",
     contributed:
       "Built and improved workflows across Imports, Finance, BOS, Marketing and Lifestyle teams; presented Apex to the MD, then handed the work over cleanly.",
+    // Paste the manager's recommendation into `quote` to show it on the card.
+    quote: undefined,
+    links: [
+      { label: "My manager’s recommendation on LinkedIn", href: "https://www.linkedin.com/in/preem-pareva-20240217b/details/recommendations/" },
+    ],
   },
   {
     meta: ["2022 — 2026 · B.TECH COMPUTER SCIENCE ENGINEERING", "DWARKADAS J. SANGHVI COLLEGE OF ENGINEERING, MUMBAI"],
