@@ -6,6 +6,7 @@ import Impact from "@/components/Impact";
 import Intro from "@/components/Intro";
 import Journey from "@/components/Journey";
 import OffDuty from "@/components/OffDuty";
+import Paths from "@/components/Paths";
 import SiteHeader from "@/components/SiteHeader";
 import Work from "@/components/Work";
 import { site, siteUrl } from "@/content/site";
@@ -32,6 +33,7 @@ export default function Home() {
       <SiteHeader />
       <main id="main">
         <Hero />
+        <Paths />
         <About />
         <Journey />
         <Impact />

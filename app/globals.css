@@ -2665,3 +2665,66 @@ mark {
   vertical-align: text-bottom;
   background: #c8ff3d;
 }
+
+/* Hero statement: phrases cycle in place */
+.rotator-slot {
+  display: inline-block;
+  color: var(--accent-text);
+}
+.rotator-word {
+  display: inline-block;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .rotator-word {
+    animation: rotator-in 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+}
+@keyframes rotator-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.45em);
+    filter: blur(4px);
+  }
+}
+/* Reserve two lines on phones so the long phrase doesn't push the page around */
+@media (max-width: 599px) {
+  .hero-statement {
+    min-height: 2.9em;
+  }
+}
+
+/* Pick your slice: routes for each kind of visitor */
+.paths {
+  padding-block: 40px 8px;
+}
+.paths-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+.path {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 20px;
+}
+.path-title {
+  font-family: var(--font-display), sans-serif;
+  font-size: 19px;
+  font-weight: 600;
+  margin: 0;
+}
+.path .muted {
+  margin: 0;
+  font-size: 14.5px;
+  flex: 1;
+}
+.path-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 4px;
+}

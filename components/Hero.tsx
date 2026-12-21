@@ -1,5 +1,6 @@
 import { site } from "@/content/site";
 import DotField from "./DotField";
+import Rotator from "./Rotator";
 import Ticker from "./Ticker";
 
 export default function Hero() {
@@ -33,7 +34,7 @@ export default function Hero() {
           ))}
         </h1>
         <p className="hero-statement hero-fade" style={{ ["--i" as string]: 4 }}>
-          {hero.statement}
+          <Rotator prefix={hero.statementPrefix} phrases={hero.statement} />
         </p>
         <p className="hero-intro hero-fade" style={{ ["--i" as string]: 5 }}>
           {hero.intro}

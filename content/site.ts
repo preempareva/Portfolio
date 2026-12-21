@@ -40,14 +40,20 @@ export const site = {
     eyebrow: "PORTFOLIO / 2026 — MUMBAI",
     lines: ["TURNING DATA,", "TECH & IDEAS INTO", "BUSINESS"],
     accent: "impact.",
-    statement: "I turn data into decisions.",
+    statementPrefix: "I",
+    statement: [
+      "turn data into decisions.",
+      "find out why a metric moved.",
+      "prove the fix with an experiment.",
+      "build the monitor so it doesn’t happen again.",
+    ],
     intro:
-      "Product Analyst at Media.net. Computer engineer. I build dashboards, automations and AI tools, and I like proving they moved something.",
+      "Product Analyst in AdTech at Media.net. Computer engineer. I run A/B tests, chase root causes and build the dashboards and alerts that catch the next one.",
     primaryCta: { label: "See the receipts ↓", href: "#impact" },
     secondaryCta: { label: "Let’s talk ↗", href: "#contact" },
     status: [
       { label: "NOW", value: "PRODUCT ANALYST @ MEDIA.NET" },
-      { label: "", value: "OPEN TO CONVERSATIONS", dot: true },
+      { label: "", value: "CURRENTLY: A/B TESTS · LEAD-GEN FUNNELS · MONITORING", dot: true },
     ],
     ticker: [
       "Python",
@@ -64,6 +70,39 @@ export const site = {
       "Git",
     ],
   },
+  // One short route per kind of visitor, shown right under the hero.
+  paths: [
+    {
+      who: "IN A HURRY?",
+      title: "The 30-second version",
+      body: "Product analyst in AdTech, computer engineer, ships tools as well as analysis.",
+      links: [
+        { label: "Resume ↓", href: "/Preem_Pareva_Resume.pdf" },
+        { label: "Results →", href: "#impact" },
+      ],
+    },
+    {
+      who: "HIRING FOR PRODUCT OR DATA?",
+      title: "How I work a problem",
+      body: "Real cases, anonymised: what moved, how I found out why, what changed after.",
+      links: [{ label: "Case studies →", href: "#work" }],
+    },
+    {
+      who: "FELLOW ANALYST?",
+      title: "Solve an incident",
+      body: "A metric just dropped. Work it through step by step, against the clock.",
+      links: [{ label: "Incident Room →", href: "#incident" }],
+    },
+    {
+      who: "JUST CURIOUS?",
+      title: "The person, not the CV",
+      body: "Fest leadership, things I build for fun, F1, bikes and a lot of music.",
+      links: [
+        { label: "Journey →", href: "#journey" },
+        { label: "Off-duty →", href: "#off-duty" },
+      ],
+    },
+  ],
   about: {
     eyebrow: "01 / ABOUT",
     before: "Hi, I’m",
@@ -99,7 +138,7 @@ export const site = {
     eyebrow: "07 / CONTACT",
     before: "Let’s build",
     accent: "something.",
-    body: "Hiring, building, or just good AdTech chat? I reply fast. (And yes, an MBA is on the horizon, so I’m always up for career talk.)",
+    body: "Hiring, building, or just good AdTech chat? I reply fast.",
     email: "prempareva12@gmail.com",
     // Taken from the link embedded in the resume PDF.
     linkedin: "https://www.linkedin.com/in/preem-pareva-20240217b/",

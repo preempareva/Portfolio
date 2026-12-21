@@ -296,7 +296,7 @@ export default function IncidentRoom() {
   const fixRate = (abTest.variant.rate * Math.min(1, ab * 1.4)).toFixed(1);
 
   return (
-    <div className="ir" data-reveal>
+    <div className="ir" id="incident" data-reveal>
       <div className="ir-head">
         <p className="eyebrow">{incidentCopy.eyebrow}</p>
         <div className="ir-alert">
