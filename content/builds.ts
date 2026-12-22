@@ -29,10 +29,10 @@ export const BUILDS_REPO: string | undefined = undefined;
 
 export const builds: Build[] = [
   {
-    name: "Enterprise Risk Intelligence & Control Assessment",
-    tag: "FINANCE · DASHBOARD",
-    body: "An interactive dashboard of audit and financial risk indicators across departments, with automated data validation and summarised control metrics. Helped leadership spot potential risks 25% faster across 5 audit teams.",
-    tools: ["Power BI", "Excel"],
+    name: "Enterprise Internal Audit & Risk Analytics",
+    tag: "PERSONAL · POWER BI",
+    body: "Finance, HR, Procurement and Audit datasets from Kaggle, treated as one company: cleaned in Excel, joined in Power Query, modelled in Power BI, with a dashboard per department and an executive view on top. It showed Finance with high spend variation and the most audit risk, Procurement leaning on a few vendors, and HR attrition creeping up.",
+    tools: ["Power BI", "Power Query", "Excel"],
     glyph: "RISK",
     featured: true,
   },
