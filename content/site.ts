@@ -140,13 +140,6 @@ export const site = {
     accent: "something.",
     body: "Hiring, building, or just good AdTech chat? I reply fast.",
     bonus: "Email gets the fastest reply, usually the same day.",
-    // Revealed by breaking the glass: things that aren't anywhere else on the page.
-    secrets: [
-      "Seen Seedhe Maut live four times, KR$NA twice.",
-      "Built this site with an AI pair, then checked every number in it against my notes.",
-      "My personal dashboard tells me when my gym is closed.",
-      "13 small apps built outside work, from a ride navigator to a reel planner.",
-    ],
     email: "prempareva12@gmail.com",
     // Taken from the link embedded in the resume PDF.
     linkedin: "https://www.linkedin.com/in/preem-pareva-20240217b/",

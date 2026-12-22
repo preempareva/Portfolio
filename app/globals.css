@@ -2107,17 +2107,8 @@ mark {
 .contact-bonus .glass-title {
   font-size: clamp(28px, 5vw, 40px);
 }
-.contact-secrets {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  gap: 8px;
-  font-size: 15px;
-}
-.contact-secrets li::before {
-  content: "✦ ";
-  color: var(--accent);
+.contact-ask {
+  justify-content: center;
 }
 .site-footer {
   margin-top: 56px;
