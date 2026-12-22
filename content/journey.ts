@@ -42,10 +42,13 @@ export const journey: JourneyNode[] = [
     learned: "How a large B2B distributor really runs, and why requirements gathering matters more than code.",
     contributed:
       "Built and improved workflows across Imports, Finance, BOS, Marketing and Lifestyle teams; presented Apex to the MD, then handed the work over cleanly.",
-    // Paste the manager's recommendation into `quote` to show it on the card.
-    quote: undefined,
+    // Excerpt of the LinkedIn recommendation (May 16, 2026); full text at the link below.
+    quote: {
+      text: "What stands out most about Preem is his bias for action. He is highly adaptive, quick to learn emerging technologies, and capable of executing complex AI workflows with impressive efficiency.",
+      by: "Jeetendra Dhakane, Head of IT · managed me directly",
+    },
     links: [
-      { label: "My manager’s recommendation on LinkedIn", href: "https://www.linkedin.com/in/preem-pareva-20240217b/details/recommendations/" },
+      { label: "Read the full recommendation on LinkedIn", href: "https://www.linkedin.com/in/preem-pareva-20240217b/details/recommendations/" },
     ],
   },
   {
