@@ -21,7 +21,7 @@ export const journeyIntro = {
 };
 
 // The IEEE paper's public link. Leave undefined until it's available; the tag shows without a link.
-export const IEEE_PAPER_URL: string | undefined = undefined;
+export const IEEE_PAPER_URL: string | undefined = "https://drive.google.com/drive/folders/1z9_qSjS0JGott94XLTQAfEh279M7G65R";
 
 // Newest → oldest.
 export const journey: JourneyNode[] = [

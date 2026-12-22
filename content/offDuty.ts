@@ -7,9 +7,9 @@ export const offDutyIntro = {
 
 export const offDuty = {
   music: {
-    category: "ON REPEAT",
-    title: "38,026 minutes of music in 2026",
-    body: "And 30 concerts ticked off the list so far.",
+    category: "MUSIC",
+    title: "Always something playing",
+    body: "38,026 minutes on Replay this year, and 30 concerts ticked off the list.",
     hint: "Tap for this year’s top picks.",
     picks: [
       "Top artist: The Weeknd",
@@ -20,9 +20,9 @@ export const offDuty = {
     ],
   },
   gym: {
-    category: "TRAINING",
-    title: "Lean by May 2027",
-    body: "Gym when I feel like it, runs in between, abs every week.",
+    category: "FITNESS",
+    title: "Gym, runs and abs",
+    body: "Training for a lean build by May 2027. Lifting when I feel like it, runs in between.",
     hint: "Tap to do a rep.",
     toast: "10 reps. Now log it.",
   },

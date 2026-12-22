@@ -1603,18 +1603,35 @@ mark {
   font-weight: 600;
   margin: 0;
 }
-.builds-more {
-  margin-top: 28px;
-}
-.builds-more-list {
-  list-style: none;
-  margin: 6px 0 12px;
-  padding: 0;
+.build-art {
   display: grid;
-  gap: 6px 24px;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-  color: var(--muted);
-  font-size: 14.5px;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  font-family: var(--font-display), sans-serif;
+  font-weight: 700;
+  font-size: clamp(40px, 5vw, 64px);
+  letter-spacing: -0.03em;
+  color: var(--accent);
+  background:
+    radial-gradient(circle at 20% 20%, color-mix(in srgb, var(--accent) 16%, transparent), transparent 55%),
+    repeating-linear-gradient(0deg, transparent 0 23px, color-mix(in srgb, var(--line) 70%, transparent) 23px 24px),
+    repeating-linear-gradient(90deg, transparent 0 23px, color-mix(in srgb, var(--line) 70%, transparent) 23px 24px),
+    var(--s2);
+}
+.build .tool-list {
+  margin-top: 6px;
+}
+.build-text .text-link {
+  margin-top: 6px;
+  justify-self: start;
+}
+.builds-actions {
+  margin-top: 24px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 18px;
 }
 
 /* ───────── Off-duty ───────── */

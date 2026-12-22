@@ -33,7 +33,7 @@ export const site = {
     { id: "work", label: "Work" },
     { id: "play", label: "Play" },
     { id: "journey", label: "Journey" },
-    { id: "builds", label: "Builds" },
+    { id: "builds", label: "Projects" },
     { id: "off-duty", label: "Off-duty" },
   ],
   hero: {
@@ -96,9 +96,9 @@ export const site = {
     {
       who: "JUST CURIOUS?",
       title: "The person, not the CV",
-      body: "Apps I build for fun, the gym, F1, bikes and a lot of music.",
+      body: "Projects and apps I’ve built, the gym, F1, bikes and a lot of music.",
       links: [
-        { label: "Builds →", href: "#builds" },
+        { label: "Projects →", href: "#builds" },
         { label: "Off-duty →", href: "#off-duty" },
       ],
     },

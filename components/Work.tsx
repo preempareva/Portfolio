@@ -9,8 +9,10 @@ export default function Work() {
   const featured = items.filter((w) => w.featured);
   const rest = items.filter((w) => !w.featured);
   // Group the compact list by where the work happened, keeping the newest-first order.
+  // A personal write-up sits with the group before it instead of getting its own label.
   const groups = rest.reduce<{ where: string; items: typeof rest }[]>((acc, w) => {
-    const where = w.context.split(" · ")[0];
+    const ctx = w.context.split(" · ")[0];
+    const where = ctx.toLowerCase().startsWith("personal") && acc.length ? acc[acc.length - 1].where : ctx;
     const g = acc.find((x) => x.where === where);
     if (g) g.items.push(w);
     else acc.push({ where, items: [w] });
@@ -24,7 +26,6 @@ export default function Work() {
         <WorkAccordion items={featured} />
         {groups.length ? (
           <div className="work-more" data-reveal>
-            <p className="eyebrow">MORE WORK</p>
             {groups.map((g) => (
               <div key={g.where} className="work-more-group">
                 <p className="label">{g.where.toUpperCase()}</p>
