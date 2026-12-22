@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type PointerEvent } from "react";
+import { useEffect, useRef, useState } from "react";
 import { offDuty, offDutyIntro } from "@/content/offDuty";
 import { prefersReducedMotion } from "@/lib/motion";
 import { toast } from "@/lib/toast";
@@ -116,70 +116,6 @@ function F1Card() {
   );
 }
 
-function TravelCard() {
-  const c = offDuty.travel;
-  const [x, setX] = useState(0.35);
-  const move = (e: PointerEvent<HTMLButtonElement>) => {
-    const r = e.currentTarget.getBoundingClientRect();
-    setX(Math.min(1, Math.max(0, (e.clientX - r.left) / r.width)));
-  };
-  // Marker follows the dashed route from (40,140) to (270,40).
-  const mx = 40 + x * 230;
-  const my = 140 - x * 100 - Math.sin(x * Math.PI * 2) * 10;
-  return (
-    <li className="card od-card od-travel" data-reveal>
-      <button
-        type="button"
-        className="od-art"
-        onPointerMove={move}
-        onPointerDown={move}
-        onClick={(e) => e.detail === 0 && setX((v) => (v >= 1 ? 0 : Math.min(1, v + 0.2)))}
-        aria-label="Move along the route"
-      >
-        <svg viewBox="0 0 320 170" aria-hidden="true">
-          <path d="M20 150 L90 80 L120 110 L170 40 L240 120 L300 150 Z" fill="none" stroke="currentColor" strokeWidth="4" strokeLinejoin="round" />
-          <path d="M40 140 Q110 110 150 100 T270 40" fill="none" className="stroke-red" strokeWidth="3" strokeDasharray="6 7" />
-          <circle cx="250" cy="34" r="13" className="fill-red" style={{ transform: `translate(${(x - 0.5) * 24}px, ${(0.5 - x) * 10}px)` }} />
-          <circle cx={mx} cy={my} r="6" className="fill-red" />
-          <g transform={`rotate(${x * 360 - 180} 44 40)`}>
-            <circle cx="44" cy="40" r="16" fill="none" stroke="currentColor" strokeWidth="2" />
-            <path d="M44 28 L48 40 L44 52 L40 40 Z" className="fill-red" />
-          </g>
-        </svg>
-      </button>
-      <CardText {...c} />
-    </li>
-  );
-}
-
-function AdventureCard() {
-  const c = offDuty.adventure;
-  const [i, setI] = useState(0);
-  return (
-    <li className="card od-card od-adventure" data-reveal>
-      <button
-        type="button"
-        className="od-art"
-        onClick={() => setI((v) => (v + 1) % c.prompts.length)}
-        aria-label={`Shuffle the prompt. Current prompt: ${c.prompts[i]}`}
-      >
-        <svg viewBox="0 0 320 170" aria-hidden="true">
-          {[80, 60, 40, 22].map((r) => (
-            <ellipse key={r} cx="190" cy="100" rx={r * 1.6} ry={r * 0.7} fill="none" stroke="currentColor" strokeOpacity=".25" strokeWidth="2" />
-          ))}
-          <path d="M60 150 Q130 120 190 96" fill="none" className="stroke-red" strokeWidth="3" strokeDasharray="5 7" />
-          <path d="M190 96 L190 40" stroke="currentColor" strokeWidth="3" />
-          <path d="M190 40 L222 52 L190 64 Z" className="fill-red" />
-        </svg>
-        <span key={i} className="od-prompt">
-          {c.prompts[i]}
-        </span>
-      </button>
-      <CardText {...c} />
-    </li>
-  );
-}
-
 function MusicCard() {
   const c = offDuty.music;
   const [i, setI] = useState(0);
@@ -237,6 +173,47 @@ function GymCard() {
   );
 }
 
+function ConcertCard() {
+  const c = offDuty.concerts;
+  const [i, setI] = useState(0);
+  return (
+    <li className="card od-card od-concert" data-reveal>
+      <button
+        type="button"
+        className="od-art"
+        onClick={() => setI((v) => (v + 1) % c.seen.length)}
+        aria-label={`Next concert. Current: ${c.seen[i]}`}
+      >
+        <span key={i} className="ticket" aria-hidden="true">
+          <span className="ticket-kicker">ADMIT ONE</span>
+          <span className="ticket-name">{c.seen[i]}</span>
+          <span className="ticket-no">ONE OF 30</span>
+        </span>
+      </button>
+      <CardText {...c} />
+    </li>
+  );
+}
+
+function FestCard() {
+  const c = offDuty.fest;
+  const [open, setOpen] = useState(false);
+  const dots = 60;
+  return (
+    <li className={`card od-card od-fest${open ? " is-open" : ""}`} data-reveal>
+      <button type="button" className="od-art" onClick={() => setOpen((v) => !v)} aria-label={open ? "Close the gates" : "Open the gates"}>
+        <span className="crowd" aria-hidden="true">
+          {Array.from({ length: dots }, (_, k) => (
+            <span key={k} style={{ ["--k" as string]: k }} />
+          ))}
+        </span>
+        <span className="od-status">{open ? "5,000+ IN" : "GATES CLOSED"}</span>
+      </button>
+      <CardText {...c} />
+    </li>
+  );
+}
+
 export default function OffDuty() {
   return (
     <section id="off-duty" className="section off-duty" aria-labelledby="offduty-title">
@@ -244,11 +221,11 @@ export default function OffDuty() {
         <SectionHeading id="offduty-title" tone="red" {...offDutyIntro} />
         <ul className="od-grid">
           <MusicCard />
+          <ConcertCard />
           <GymCard />
+          <FestCard />
           <BikeCard />
           <F1Card />
-          <TravelCard />
-          <AdventureCard />
         </ul>
       </div>
     </section>

@@ -7,7 +7,8 @@ import WorkAccordion from "./WorkAccordion";
 export default function Work() {
   const items = work.filter(isVisible);
   const featured = items.filter((w) => w.featured);
-  const rest = items.filter((w) => !w.featured);
+  // Internship work lives in Projects; Work keeps only Media.net so nothing shows twice.
+  const rest = items.filter((w) => !w.featured && !w.context.startsWith("RP Tech"));
   // Group the compact list by where the work happened, keeping the newest-first order.
   // A personal write-up sits with the group before it instead of getting its own label.
   const groups = rest.reduce<{ where: string; items: typeof rest }[]>((acc, w) => {
@@ -46,6 +47,12 @@ export default function Work() {
                 </ul>
               </div>
             ))}
+            <p className="muted work-more-note">
+              Internship work at RP Tech (an AI platform, a logistics pipeline, invoice automation) is under{" "}
+              <a className="text-link" href="#builds">
+                Projects →
+              </a>
+            </p>
           </div>
         ) : null}
       </div>

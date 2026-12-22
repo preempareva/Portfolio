@@ -33,7 +33,7 @@ export const chapters: Chapter[] = [
     eyebrow: "NOW · PRODUCT ANALYST, MEDIA.NET",
     heading: "Finding the real cause, then making sure it’s caught next time.",
     intro:
-      "Funnels, experiments and tracking in lead generation: separating real breaks from false alarms, and building the monitors and alerts that catch the next one.",
+      `Funnels, experiments and tracking in lead generation: separating real breaks from false alarms, and building the monitors and alerts that catch the next one. ${INVESTIGATION_COUNT} investigations written up so far.`,
     stats: [
       {
         value: "~5% → ~0.4%",
@@ -54,13 +54,6 @@ export const chapters: Chapter[] = [
         label: "alerts in a replayed week",
         body: "Rebuilt a broken alert rate and replayed it before shipping. Fewer alerts, and real spikes still fire.",
         href: "/work/production-alerts",
-        approval: "approved",
-      },
-      {
-        value: INVESTIGATION_COUNT,
-        label: "investigations written up",
-        body: "Each with the cause, the impact, the status, the next step and the suspects that were ruled out.",
-        href: "/work/metric-investigations",
         approval: "approved",
       },
     ],

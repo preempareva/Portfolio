@@ -5,9 +5,10 @@ export default function Paths() {
   return (
     <section className="paths" aria-label="Where to start">
       <div className="container">
-        <ul className="paths-grid">
+        {/* Focusable so keyboard users can scroll the swipeable row on phones. */}
+        <ul className="paths-grid" tabIndex={0} aria-label="Where to start">
           {site.paths.map((p) => (
-            <li key={p.who} className="card path" data-reveal>
+            <li key={p.who} className="card path">
               <p className="eyebrow">{p.who}</p>
               <p className="path-title">{p.title}</p>
               <p className="muted">{p.body}</p>

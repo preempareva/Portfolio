@@ -1283,6 +1283,7 @@ mark {
     gap: 12px;
     overflow-x: auto;
     scroll-snap-type: x mandatory;
+    scroll-padding-inline: 20px;
     margin-inline: -20px;
     padding: 2px 20px 10px;
     scrollbar-width: none;
@@ -1373,6 +1374,10 @@ mark {
 /* ───────── Work: compact "more work" list ───────── */
 .work-more {
   margin-top: 48px;
+}
+.work-more-note {
+  margin-top: 18px;
+  font-size: 14.5px;
 }
 .work-more-group {
   margin-top: 8px;
@@ -1799,16 +1804,93 @@ mark {
   }
 }
 
-/* Travel */
-.od-travel .od-art {
-  cursor: crosshair;
+/* Concerts: ticket stub, new one on each tap */
+.ticket {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 18px 22px 40px;
+  padding: 14px 18px 14px 22px;
+  border: 1.5px dashed color-mix(in srgb, var(--red) 70%, transparent);
+  border-radius: 10px;
+  text-align: left;
+  background: color-mix(in srgb, var(--red) 6%, transparent);
 }
-.od-travel circle,
-.od-travel g {
-  transition: transform 0.15s ease-out;
+.ticket::before,
+.ticket::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 14px;
+  height: 14px;
+  margin-top: -7px;
+  border-radius: 50%;
+  background: var(--bg);
+}
+.ticket::before {
+  left: -8px;
+}
+.ticket::after {
+  right: -8px;
+}
+.ticket-kicker,
+.ticket-no {
+  font-family: var(--font-mono), monospace;
+  font-size: 10.5px;
+  letter-spacing: 0.14em;
+  color: var(--muted);
+}
+.ticket-name {
+  font-family: var(--font-display), sans-serif;
+  font-weight: 700;
+  font-size: clamp(20px, 2.4vw, 26px);
+  letter-spacing: -0.02em;
+  color: var(--red);
+  line-height: 1.1;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ticket {
+    animation: ticket-in 0.4s cubic-bezier(0.2, 0.9, 0.3, 1.2);
+  }
+}
+@keyframes ticket-in {
+  from {
+    opacity: 0;
+    transform: translateX(-18px) rotate(-3deg);
+  }
 }
 
-/* Adventure */
+/* Fest: crowd fills in when the gates open */
+.crowd {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 7px;
+  width: min(100%, 300px);
+  margin-bottom: 22px;
+}
+.crowd span {
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--muted) 28%, transparent);
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+.od-fest.is-open .crowd span {
+  background: var(--red);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .od-fest.is-open .crowd span {
+    transition-delay: calc(var(--k) * 12ms);
+    animation: bob 1.4s ease-in-out infinite alternate;
+    animation-delay: calc(var(--k) * -0.09s);
+  }
+}
+@keyframes bob {
+  to {
+    transform: translateY(-4px);
+  }
+}
+
 .od-prompt {
   position: absolute;
   left: 22px;
@@ -2025,8 +2107,17 @@ mark {
 .contact-bonus .glass-title {
   font-size: clamp(28px, 5vw, 40px);
 }
-.contact-ask {
-  justify-content: center;
+.contact-secrets {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+  font-size: 15px;
+}
+.contact-secrets li::before {
+  content: "✦ ";
+  color: var(--accent);
 }
 .site-footer {
   margin-top: 56px;
@@ -2958,6 +3049,25 @@ mark {
   display: grid;
   gap: 12px;
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+/* Phones: one swipeable row instead of four stacked cards */
+@media (max-width: 719px) {
+  .paths-grid {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 20px;
+    margin-inline: -20px;
+    padding: 2px 20px 10px;
+    scrollbar-width: none;
+  }
+  .paths-grid::-webkit-scrollbar {
+    display: none;
+  }
+  .paths-grid > .path {
+    flex: 0 0 78%;
+    scroll-snap-align: start;
+  }
 }
 .path {
   display: flex;

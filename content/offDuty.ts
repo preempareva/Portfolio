@@ -39,17 +39,20 @@ export const offDuty = {
     hint: "Tap for a race start.",
     toast: "Lights out and away we go!",
   },
-  travel: {
-    category: "TRAVEL",
-    title: "New places, new perspective",
-    body: "Discovering places and experiences.",
-    hint: "Move across the card.",
+  concerts: {
+    category: "LIVE",
+    title: "30 concerts and counting",
+    body: "From Travis Scott to Seedhe Maut (four times).",
+    hint: "Tap for another one I’ve seen.",
+    seen: [
+      "Travis Scott", "Seedhe Maut ×4", "KR$NA ×2", "Karan Aujla", "Metro Boomin", "Playboi Carti", "Gunna", "Burna Boy",
+      "NAV", "The Chainsmokers", "Marshmello", "Divine", "King", "Anuv Jain", "Nucleya", "Sunidhi Chauhan",
+    ],
   },
-  adventure: {
-    category: "ADVENTURE",
-    title: "Trying new things",
-    body: "Exploring, and saying yes more than I should.",
-    hint: "Tap to shuffle.",
-    prompts: ["Say yes.", "Take the long way.", "Book it, plan later.", "Order the thing you can’t pronounce.", "One more ride."],
+  fest: {
+    category: "LEADERSHIP",
+    title: "Ran a 5,000-person fest",
+    body: "Vice Chairperson of TRINITY: 40 people across sponsorship, logistics and publicity.",
+    hint: "Tap to open the gates.",
   },
 };

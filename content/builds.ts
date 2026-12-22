@@ -55,6 +55,14 @@ export const builds: Build[] = [
     featured: true,
   },
   {
+    name: "Invoice Inbox Automation",
+    tag: "FINANCE · WORKFLOW",
+    body: "Invoice emails from 20+ companies across 24 mailboxes, sorted and filed by independent per-company flows after a single central flow broke on messy inputs. Handed over to the finance team.",
+    tools: ["Power Automate", "SharePoint", "Outlook"],
+    glyph: "24",
+    link: { href: "/work/invoice-inbox-automation", label: "Case study →" },
+  },
+  {
     name: "Decentralized Ticketing on the Blockchain",
     tag: "RESEARCH · IEEE HSWTECH-2025",
     body: "Co-authored and presented a blockchain ticketing model using smart contracts to make event access more transparent, cut fraud and secure digital tickets.",

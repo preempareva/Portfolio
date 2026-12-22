@@ -59,12 +59,10 @@ export default function Contact() {
         <div className="contact-bonus">
           <GlassBreak label="Break the glass to reveal a few good conversation starters">
             <div className="glass-inner">
-              <p className="eyebrow">YOU BROKE IT. GOOD. ASK ME ABOUT</p>
-              <ul className="pill-list contact-ask">
-                {site.about.askMeAbout.map((a) => (
-                  <li key={a} className="pill">
-                    {a}
-                  </li>
+              <p className="eyebrow">YOU BROKE IT. GOOD. THINGS NOT ON MY CV</p>
+              <ul className="contact-secrets">
+                {contact.secrets.map((s) => (
+                  <li key={s}>{s}</li>
                 ))}
               </ul>
               <p className="muted">{contact.bonus}</p>
