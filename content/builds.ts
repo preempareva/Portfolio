@@ -25,7 +25,11 @@ export const buildsIntro = {
 };
 
 /** The Fun-Projects repo. Undefined while it is private. */
-export const BUILDS_REPO: string | undefined = undefined;
+export const BUILDS_REPO: string | undefined = "https://github.com/preempareva/Fun-Projects";
+
+/** Everything deployed in one place: apps, Power BI dashboards and web builds. */
+export const PROJECTS_HUB = "https://preem-projects.vercel.app";
+const live = (path: string, label = "Open it live ↗") => ({ href: `${PROJECTS_HUB}/${path}`, label });
 
 export const builds: Build[] = [
   {
@@ -35,6 +39,7 @@ export const builds: Build[] = [
     tools: ["Power BI", "Power Query", "Excel"],
     glyph: "RISK",
     featured: true,
+    link: live("bi/audit-risk/", "See the dashboard ↗"),
   },
   {
     name: "AI-Powered Enterprise Operations Platform",
@@ -78,6 +83,7 @@ export const builds: Build[] = [
     tools: ["JavaScript", "AI"],
     image: { src: "/builds/preem-os.jpg", alt: "Preem OS home screen with a daily habit ring, quick actions and weekly stats (sample data)" },
     featured: true,
+    link: live("13-preem-os/"),
   },
   {
     name: "Project Planner",
@@ -86,6 +92,7 @@ export const builds: Build[] = [
     tools: ["JavaScript", "AI"],
     image: { src: "/builds/project-planner.jpg", alt: "Project Planner overview of a sample project: progress, milestones, risks and team capacity" },
     featured: true,
+    link: live("09-project-planner/"),
   },
   {
     name: "Reel Idea Lab",
@@ -93,6 +100,7 @@ export const builds: Build[] = [
     body: "Drop in photos and clips; it scores each shot in the browser (sharpness, faces, motion) and plans a reel cut to the beat, with hook ideas.",
     tools: ["JavaScript", "Computer vision"],
     image: { src: "/builds/reel-idea-lab.jpg", alt: "Reel Idea Lab with six sample shots scored for a beat-timed reel" },
+    link: live("12-reel-lab/"),
   },
   {
     name: "Tripper",
@@ -100,6 +108,7 @@ export const builds: Build[] = [
     body: "Ride navigator with a handlebar pod that mirrors the next turn, including the Bluetooth reverse-engineering to talk to the pod.",
     tools: ["JavaScript", "Bluetooth"],
     glyph: "RIDE",
+    link: live("01-tripper/"),
   },
   {
     name: "Media Sorter",
@@ -107,6 +116,7 @@ export const builds: Build[] = [
     body: "Sorts photo and video folders by date, finds duplicates, and can undo every move.",
     tools: ["JavaScript", "File System API"],
     glyph: "SORT",
+    link: live("02-media-sorter/"),
   },
   {
     name: "NotchPrompter",
@@ -114,6 +124,7 @@ export const builds: Build[] = [
     body: "A teleprompter that sits next to your webcam. The Windows version stays hidden from screen sharing.",
     tools: ["JavaScript", "Windows"],
     glyph: "CUE",
+    link: live("03-notch-prompter/"),
   },
   {
     name: "Closetly",
@@ -121,6 +132,7 @@ export const builds: Build[] = [
     body: "Wardrobe app: removes photo backgrounds, suggests outfits for the weather, and has a shopping check before you buy.",
     tools: ["JavaScript", "ML"],
     glyph: "FIT",
+    link: live("04-closetly/"),
   },
   {
     name: "Chat Verdict",
@@ -128,6 +140,7 @@ export const builds: Build[] = [
     body: "Shows how balanced a WhatsApp or iMessage chat is: who starts, who replies, how fast. Computed on your device.",
     tools: ["JavaScript", "Parsing"],
     glyph: "CHAT",
+    link: live("07-chat-verdict/"),
   },
   {
     name: "Lyric Lab",
@@ -135,6 +148,7 @@ export const builds: Build[] = [
     body: "Writes song lyrics with proper structure, in English, Hinglish or Hindi.",
     tools: ["JavaScript", "AI"],
     glyph: "LYRIC",
+    link: live("11-lyric-lab/"),
   },
   {
     name: "Bloom, Freebuy, Footed, Puff Tracker",
@@ -142,5 +156,6 @@ export const builds: Build[] = [
     body: "A 3D flower grown from a name, a pretend shop with demand-based prices, a “who pays the bill” joke app and an offline habit counter.",
     tools: ["JavaScript", "3D"],
     glyph: "+4",
+    link: live("#fun", "Open them live ↗"),
   },
 ];

@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
-import { BUILDS_REPO, builds, buildsIntro, type Build } from "@/content/builds";
+import { BUILDS_REPO, PROJECTS_HUB, builds, buildsIntro, type Build } from "@/content/builds";
 import SectionHeading from "./SectionHeading";
 
 function BuildCard({ b }: { b: Build }) {
@@ -68,6 +68,9 @@ export default function Builds() {
               {all ? "Show fewer" : `See all ${builds.length} projects`}
             </button>
           ) : null}
+          <a className="text-link" href={PROJECTS_HUB} target="_blank" rel="noopener noreferrer">
+            All projects, live ↗
+          </a>
           {BUILDS_REPO ? (
             <a className="text-link" href={BUILDS_REPO} target="_blank" rel="noopener noreferrer">
               Code on GitHub ↗
