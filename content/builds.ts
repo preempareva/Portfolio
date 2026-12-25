@@ -1,5 +1,3 @@
-import { IEEE_PAPER_URL } from "./journey";
-
 // Projects: resume projects first, then things I build on my own. Screenshots use sample data only.
 
 export type Build = {
@@ -69,11 +67,11 @@ export const builds: Build[] = [
   },
   {
     name: "Decentralized Ticketing on the Blockchain",
-    tag: "RESEARCH · IEEE HSWTECH-2025",
-    body: "Co-authored and presented a blockchain ticketing model using smart contracts to make event access more transparent, cut fraud and secure digital tickets.",
-    tools: ["Blockchain", "Smart contracts", "Research"],
+    tag: "RESEARCH · IEEE HSWTECH-2025 · IPD",
+    body: "My third-year IPD project, written up as a co-authored paper presented at IEEE HSWTech-2025. Festival tickets are sold as NFTs on Ethereum, and every resale pays the organiser a 10% commission, so fake tickets and scalping stop paying off.",
+    tools: ["Solidity", "Next.js", "Ethereum", "Research"],
     glyph: "IEEE",
-    link: IEEE_PAPER_URL ? { href: IEEE_PAPER_URL, label: "Read the paper ↗" } : undefined,
+    link: live("research/nft-ticketing/", "Project and paper ↗"),
     featured: true,
   },
   {
