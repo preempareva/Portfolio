@@ -149,11 +149,11 @@ export const builds: Build[] = [
     link: live("11-lyric-lab/"),
   },
   {
-    name: "Bloom, Freebuy, Footed, Puff Tracker",
+    name: "Bloom, Freebuy, Footed",
     tag: "SMALL EXPERIMENTS",
-    body: "A 3D flower grown from a name, a pretend shop with demand-based prices, a “who pays the bill” joke app and an offline habit counter.",
+    body: "A 3D flower grown from a name and sent as a gift link, a pretend shop with demand-based prices, and a “who pays the bill” joke app.",
     tools: ["JavaScript", "3D"],
-    glyph: "+4",
+    glyph: "+3",
     link: live("#fun", "Open them live ↗"),
   },
 ];
